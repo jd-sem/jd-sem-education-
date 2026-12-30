@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>JD SEM ÉDUCATION — La mémoire des élèves d'Afrique francophone</title>
+<style>
+/* ===================== VARIABLES ===================== */
+:root{
+  --vert:#008751; --vert-fonce:#006b3f; --jaune:#FFCC00;
+  --blanc:#ffffff; --fond:#f3f5f4; --texte:#1f2a24; --texte-doux:#5b6b63;
+  --bord:#e2e8e4; --ombre:0 2px 12px rgba(0,0,0,.08);
+  --cours:#2563eb; --epreuve:#dc2626; --corrige:#16a34a;
+  --resume:#7c3aed; --exercice:#ea580c;
+  --radius:18px; --header-h:64px; --nav-h:62px;
+  --degrade:linear-gradient(135deg,#008751 0%,#FFCC00 100%);
+}
+body.dark{
+  --fond:#12181a; --blanc:#1c2426; --texte:#eef3f1; --texte-doux:#a9b8b1;
+  --bord:#2c383a; --ombre:0 2px 12px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
+html,body{height:100%; overflow-x:hidden;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--fond); color:var(--texte); font-size:15px; line-height:1.5;
+  overflow-x:hidden;
+}
+button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit;}
+input,select,textarea{font-family:inherit; font-size:15px;}
+img{max-width:100%;}
+
+/* ===================== EN-TÊTE ===================== */
+#header{
+  position:fixed; top:0; left:0; right:0; height:var(--header-h);
+  background:var(--degrade); color:#fff; z-index:100;
+  display:flex; align-items:center; gap:8px; padding:0 10px;
+  box-shadow:0 2px 10px rgba(0,0,0,.18);
+}
+#btnMenu{
+  width:42px; height:42px; border-radius:12px; background:rgba(255,255,255,.18);
+  font-size:20px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+#zoneIdentite{flex:1; min-width:0; display:flex; align-items:center; gap:8px; cursor:pointer;}
+#photoEntete{
+  width:40px; height:40px; border-radius:50%; background:var(--jaune);
+  color:var(--vert-fonce); font-weight:900; font-size:14px;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  overflow:hidden; border:2px solid #fff;
+}
+#photoEntete img{width:100%; height:100%; object-fit:cover;}
+#titreApp{min-width:0;}
+#titreApp b{display:block; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+#titreApp span{display:block; font-size:10px; opacity:.9; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+#btnCloche{
+  position:relative; width:42px; height:42px; border-radius:12px;
+  background:rgba(255,255,255,.18); font-size:20px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+}
+#badgeNotif{
+  position:absolute; top:3px; right:3px; min-width:18px; height:18px;
+  background:#dc2626; color:#fff; font-size:10px; font-weight:700;
+  border-radius:9px; display:none; align-items:center; justify-content:center; padding:0 4px;
+}
+
+/* ===================== ZONE CONTENU ===================== */
+#contenu{
+  padding:calc(var(--header-h) + 10px) 12px calc(var(--nav-h) + 20px);
+  min-height:100vh; max-width:680px; margin:0 auto;
+}
+
+/* ===================== NAV BASSE ===================== */
+#navBasse{
+  position:fixed; bottom:0; left:0; right:0; height:var(--nav-h);
+  background:var(--blanc); border-top:1px solid var(--bord);
+  display:flex; z-index:100; box-shadow:0 -2px 10px rgba(0,0,0,.06);
+}
+#navBasse button{
+  flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:2px; font-size:10px; color:var(--texte-doux); padding:4px;
+}
+#navBasse button .ico{font-size:20px; line-height:1;}
+#navBasse button.actif{color:var(--vert); font-weight:700;}
+body.dark #navBasse button.actif{color:var(--jaune);}
+
+/* ===================== ÉCRAN D'ENTRÉE ===================== */
+#ecranEntree{
+  position:fixed; inset:0; z-index:500; background:var(--degrade);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:24px; text-align:center; color:#fff; overflow-y:auto;
+}
+#ecranEntree.cache{display:none;}
+#logoEntree{
+  width:90px; height:90px; border-radius:24px; background:var(--jaune);
+  color:var(--vert-fonce); font-weight:900; font-size:24px;
+  display:flex; align-items:center; justify-content:center; margin-bottom:16px;
+  line-height:1; box-shadow:0 6px 24px rgba(0,0,0,.2);
+}
+#ecranEntree h1{font-size:24px; margin-bottom:6px;}
+#ecranEntree .slogan{font-size:14px; opacity:.95; margin-bottom:10px;}
+#ecranEntree .presentation{font-size:13px; opacity:.9; max-width:420px; margin-bottom:20px; line-height:1.5;}
+#bandeauFirebase{
+  background:rgba(0,0,0,.25); border:1px solid rgba(255,255,255,.4);
+  padding:12px; border-radius:12px; font-size:12px; margin-bottom:14px; max-width:420px;
+}
+#ecranEntree .btnEntree{
+  width:100%; max-width:320px; padding:14px; border-radius:14px; font-weight:800;
+  font-size:15px; margin-bottom:10px;
+}
+#btnEntreeInscrire{background:var(--jaune); color:var(--vert-fonce);}
+#btnEntreeConnecter{background:#fff; color:var(--vert);}
+#ecranEntree .btnEntree:disabled{opacity:.5;}
+
+/* ===================== COMPOSANTS ===================== */
+.carte{
+  background:var(--blanc); border-radius:var(--radius); padding:14px;
+  box-shadow:var(--ombre); margin-bottom:12px; border:1px solid var(--bord);
+}
+.titreSection{
+  font-size:16px; font-weight:800; margin:16px 2px 10px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.titreSection small{font-weight:400; font-size:12px; color:var(--texte-doux);}
+.badge{
+  display:inline-block; padding:3px 9px; border-radius:20px;
+  font-size:11px; font-weight:700; color:#fff;
+}
+.badge.cours{background:var(--cours);}
+.badge.epreuve{background:var(--epreuve);}
+.badge.corrige{background:var(--corrige);}
+.badge.resume{background:var(--resume);}
+.badge.exercice{background:var(--exercice);}
+.badge.statut-attente{background:#f59e0b;}
+.badge.statut-valide{background:var(--corrige);}
+.badge.statut-rejete{background:#dc2626;}
+.badge.statut-suspendu{background:#6b7280;}
+.badge.statut-banni{background:#111827;}
+.badge.verifie{background:#1d9bf0;}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  background:var(--vert); color:#fff; font-weight:700; font-size:14px;
+  padding:12px 16px; border-radius:14px; min-height:44px;
+}
+.btn.jaune{background:var(--jaune); color:var(--vert-fonce);}
+.btn.gris{background:var(--bord); color:var(--texte);}
+.btn.rouge{background:#dc2626; color:#fff;}
+.btn.pleine{width:100%;}
+.btn:active{transform:scale(.98);}
+.btn:disabled{opacity:.5; pointer-events:none;}
+.champ{
+  width:100%; padding:12px; border-radius:14px; border:1px solid var(--bord);
+  background:var(--blanc); color:var(--texte); margin-bottom:10px;
+}
+textarea.champ{min-height:90px; resize:vertical;}
+label.petit{font-size:12px; color:var(--texte-doux); display:block; margin-bottom:4px; font-weight:600;}
+.grille2{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+.vide{text-align:center; color:var(--texte-doux); padding:30px 10px; font-size:14px;}
+.meta{font-size:12px; color:var(--texte-doux);}
+.rangee{display:flex; gap:8px; flex-wrap:wrap;}
+.puce{
+  padding:7px 12px; border-radius:20px; background:var(--bord);
+  font-size:12px; font-weight:600; color:var(--texte);
+}
+.puce.actif{background:var(--vert); color:#fff;}
+.ecran{display:none; animation:fade .18s ease;}
+.ecran.actif{display:block;}
+@keyframes fade{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;}}
+.retour{font-size:14px; color:var(--vert); font-weight:700; margin-bottom:10px; display:inline-block;}
+body.dark .retour{color:var(--jaune);}
+.squelette{
+  background:linear-gradient(90deg,var(--bord) 25%,#f0f0f0 50%,var(--bord) 75%);
+  background-size:200% 100%; animation:scintille 1.2s infinite;
+  border-radius:12px; height:80px; margin-bottom:10px;
+}
+@keyframes scintille{0%{background-position:200% 0;} 100%{background-position:-200% 0;}}
+.avatar{
+  width:40px; height:40px; border-radius:50%; display:flex;
+  align-items:center; justify-content:center; font-weight:800; font-size:14px;
+  color:#fff; flex-shrink:0; overflow:hidden;
+}
+.avatar img{width:100%; height:100%; object-fit:cover;}
+
+/* ===================== VALIDATEUR MOT DE PASSE ===================== */
+#listeControle{list-style:none; font-size:12px; margin:6px 0 10px; padding:0;}
+#listeControle li{padding:2px 0; color:var(--texte-doux);}
+#listeControle li.ok{color:var(--corrige); font-weight:700;}
+#listeControle li.ok::before{content:"✓ ";}
+#listeControle li:not(.ok)::before{content:"○ ";}
+.oeil{
+  position:absolute; right:10px; top:10px; font-size:18px; padding:4px;
+  background:none; border:none; cursor:pointer;
+}
+.champMdp{position:relative;}
+
+/* ===================== MENU LATÉRAL ===================== */
+#menuFond{
+  position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:400;
+  display:none;
+}
+#menuFond.ouvert{display:block;}
+#menuLateral{
+  position:fixed; top:0; left:0; bottom:0; width:82%; max-width:320px;
+  background:var(--blanc); z-index:401; transform:translateX(-100%);
+  transition:transform .25s ease; overflow-y:auto; box-shadow:4px 0 20px rgba(0,0,0,.2);
+}
+#menuLateral.ouvert{transform:translateX(0);}
+#menuEntete{
+  background:var(--degrade); color:#fff; padding:20px 16px 16px;
+}
+#menuEntete .avatar{width:64px; height:64px; font-size:22px; margin-bottom:8px;}
+#menuEntete b{display:block; font-size:16px;}
+#menuEntete small{font-size:12px; opacity:.95; display:block;}
+#menuEntete .badge{margin-top:6px;}
+#menuListe{padding:8px 0;}
+.menuItem{
+  display:flex; align-items:center; gap:12px; padding:13px 16px;
+  font-size:14px; color:var(--texte); width:100%; text-align:left;
+}
+.menuItem .ico{font-size:18px; width:24px; text-align:center;}
+.menuItem:active{background:var(--bord);}
+.menuItem .badgeMenu{
+  margin-left:auto; background:#dc2626; color:#fff; font-size:10px;
+  padding:2px 7px; border-radius:10px; font-weight:700;
+}
+.menuSep{height:1px; background:var(--bord); margin:6px 16px;}
+
+/* ===================== ACTUALITÉ ===================== */
+#stories{
+  display:flex; gap:10px; overflow-x:auto; padding:6px 2px 12px;
+  scrollbar-width:none;
+}
+#stories::-webkit-scrollbar{display:none;}
+.story{
+  flex-shrink:0; width:88px; height:130px; border-radius:14px;
+  background:var(--degrade); color:#fff; padding:8px; font-size:11px;
+  font-weight:700; display:flex; flex-direction:column; justify-content:flex-end;
+  box-shadow:var(--ombre); cursor:pointer; position:relative; overflow:hidden;
+}
+.story .icoStory{font-size:26px; position:absolute; top:12px; left:8px;}
+#zoneCreerPublication{
+  display:flex; align-items:center; gap:10px; background:var(--blanc);
+  border-radius:var(--radius); padding:10px 12px; box-shadow:var(--ombre);
+  margin-bottom:10px; border:1px solid var(--bord);
+}
+#zoneCreerPublication .txtCreer{
+  flex:1; color:var(--texte-doux); font-size:13px; text-align:left;
+}
+#boutonsCreer{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:8px;}
+#boutonsCreer button{
+  background:var(--fond); border:1px solid var(--bord); border-radius:12px;
+  padding:9px 4px; font-size:11px; font-weight:700; color:var(--texte);
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+}
+#boutonsCreer button .ico{font-size:18px;}
+#filtresFil{display:flex; gap:6px; overflow-x:auto; margin-bottom:10px; padding-bottom:4px;}
+#filtresFil::-webkit-scrollbar{display:none;}
+.cartePublication{
+  background:var(--blanc); border-radius:var(--radius); padding:14px;
+  box-shadow:var(--ombre); margin-bottom:12px; border:1px solid var(--bord);
+}
+.pubEntete{display:flex; align-items:center; gap:10px; margin-bottom:10px;}
+.pubEntete .infos{flex:1; min-width:0;}
+.pubEntete .infos b{display:block; font-size:14px;}
+.pubEntete .infos small{font-size:11px; color:var(--texte-doux);}
+.pubTitre{font-size:16px; font-weight:800; margin-bottom:6px;}
+.pubBadges{margin-bottom:8px; display:flex; gap:6px; flex-wrap:wrap;}
+.pubContenu{white-space:pre-wrap; line-height:1.6; font-size:15px;}
+.pubCorrection{
+  background:var(--fond); border-radius:12px; padding:12px; margin-top:8px;
+  white-space:pre-wrap; line-height:1.6;
+}
+.pubPhotos{display:flex; gap:8px; overflow-x:auto; margin-top:8px; border-radius:12px;}
+.pubPhotos img{height:220px; border-radius:12px; flex-shrink:0; cursor:pointer;}
+.pubVideo{margin-top:8px; border-radius:12px; overflow:hidden; background:#000;}
+.pubVideo video{width:100%; display:block; max-height:340px;}
+.pubDoc{
+  margin-top:8px; background:var(--fond); border-radius:12px; padding:12px;
+  display:flex; align-items:center; gap:10px;
+}
+.pubActions{
+  display:flex; gap:6px; margin-top:10px; border-top:1px solid var(--bord); padding-top:10px;
+}
+.pubActions button{
+  flex:1; padding:9px 4px; border-radius:10px; font-size:12px; font-weight:700;
+  color:var(--texte-doux); display:flex; align-items:center; justify-content:center; gap:4px;
+}
+.pubActions button:active{background:var(--bord);}
+.reactionsBar{
+  display:flex; gap:6px; margin-top:8px; font-size:12px;
+}
+.reactionsBar .reactBtn{
+  padding:6px 10px; border-radius:20px; background:var(--fond);
+  border:1px solid var(--bord); font-size:13px;
+}
+.reactionsBar .reactBtn.actif{background:var(--jaune); color:var(--vert-fonce); font-weight:700;}
+.reactPopup{
+  position:fixed; background:var(--blanc); border-radius:30px; padding:8px 12px;
+  box-shadow:0 4px 20px rgba(0,0,0,.2); z-index:300; display:none;
+  gap:6px; align-items:center;
+}
+.reactPopup.ouvert{display:flex; animation:monte .15s ease;}
+.reactPopup button{font-size:24px; padding:4px;}
+
+/* ===================== MODALE ===================== */
+#modaleFond{
+  position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:450;
+  display:none; align-items:flex-end; justify-content:center;
+}
+#modaleFond.ouvert{display:flex;}
+#modaleBoite{
+  background:var(--blanc); width:100%; max-width:680px;
+  border-radius:20px 20px 0 0; padding:18px; max-height:90vh; overflow-y:auto;
+  animation:monte .2s ease;
+}
+@keyframes monte{from{transform:translateY(30px); opacity:.6;} to{transform:none; opacity:1;}}
+#modaleTitre{font-size:17px; font-weight:800; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;}
+#modaleFermer{font-size:22px; color:var(--texte-doux);}
+
+/* ===================== TOAST ===================== */
+#toast{
+  position:fixed; bottom:calc(var(--nav-h) + 14px); left:50%; transform:translateX(-50%);
+  background:#111827; color:#fff; padding:12px 18px; border-radius:14px;
+  font-size:13px; z-index:600; display:none; max-width:90%; text-align:center;
+  box-shadow:0 4px 16px rgba(0,0,0,.3);
+}
+#toast.visible{display:block; animation:fade .2s ease;}
+
+/* ===================== PORTAIL SECRET ===================== */
+.adminOnglets{display:flex; gap:6px; overflow-x:auto; margin-bottom:10px; padding-bottom:4px;}
+.adminOnglets button{
+  flex-shrink:0; padding:9px 14px; border-radius:20px; background:var(--bord);
+  font-size:13px; font-weight:700; color:var(--texte);
+}
+.adminOnglets button.actif{background:var(--vert); color:#fff;}
+.fileAttenteItem{
+  background:var(--blanc); border:1px solid var(--bord); border-radius:14px;
+  padding:12px; margin-bottom:10px;
+}
+.fileAttenteItem .actions{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;}
+
+/* ===================== CHARTE ===================== */
+#charteBoite{
+  background:var(--fond); border-radius:14px; padding:14px; font-size:13px;
+  line-height:1.6; max-height:300px; overflow-y:auto; margin-bottom:10px;
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== ÉCRAN D'ENTRÉE ===================== -->
+<div id="ecranEntree">
+  <div id="logoEntree">JD<br>SEM</div>
+  <h1>JD SEM ÉDUCATION</h1>
+  <div class="slogan">La mémoire des élèves d'Afrique francophone</div>
+  <div class="presentation">Un élève bloqué, dans n'importe quel pays francophone, trouve en 1 minute une épreuve, un corrigé, un résumé, un exercice ou un cours de sa classe, sa matière et son chapitre, expliqué simplement, même avec peu de connexion, et il peut le télécharger correctement sur son téléphone.</div>
+  <div id="bandeauFirebase" style="display:none;">⚠️ Configuration Firebase requise — voir le guide du Fondateur pour activer les comptes, les emails et les uploads. Aucune fonction n'est simulée.</div>
+  <button class="btnEntree" id="btnEntreeInscrire">S'INSCRIRE</button>
+  <button class="btnEntree" id="btnEntreeConnecter">SE CONNECTER</button>
+</div>
+
+<!-- ===================== EN-TÊTE ===================== -->
+<header id="header" style="display:none;">
+  <button id="btnMenu">☰</button>
+  <div id="zoneIdentite">
+    <div id="photoEntete">JD</div>
+    <div id="titreApp">
+      <b>JD SEM ÉDUCATION</b>
+      <span>La mémoire des élèves d'Afrique francophone</span>
+    </div>
+  </div>
+  <button id="btnCloche">🔔<span id="badgeNotif">0</span></button>
+</header>
+
+<!-- ===================== MENU LATÉRAL ===================== -->
+<div id="menuFond"></div>
+<aside id="menuLateral">
+  <div id="menuEntete">
+    <div class="avatar" id="menuAvatar">JD</div>
+    <b id="menuNom">—</b>
+    <small id="menuClasse">—</small>
+    <small id="menuEtab">—</small>
+    <span class="badge" id="menuGrade">Bronze</span>
+  </div>
+  <div id="menuListe"></div>
+</aside>
+
+<!-- ===================== CONTENU ===================== -->
+<main id="contenu" style="display:none;">
+
+  <!-- ACCUEIL / ACTUALITÉ -->
+  <section id="ecran-accueil" class="ecran actif">
+    <div id="stories"></div>
+    <div id="zoneCreerPublication">
+      <div class="avatar" id="avatarCreer">JD</div>
+      <button class="txtCreer" id="btnOuvrirCreer">Partager un exercice, une correction, une explication...</button>
+    </div>
+    <div id="boutonsCreer">
+      <button data-type="Texte"><span class="ico">📝</span>Texte</button>
+      <button data-type="Photo"><span class="ico">📷</span>Photo</button>
+      <button data-type="Vidéo"><span class="ico">🎥</span>Vidéo</button>
+      <button data-type="Document"><span class="ico">📄</span>Document</button>
+    </div>
+    <div id="filtresFil">
+      <button class="puce actif" data-filtre="Tout">Tout</button>
+      <button class="puce" data-filtre="Texte">Textes</button>
+      <button class="puce" data-filtre="Photo">Photos</button>
+      <button class="puce" data-filtre="Vidéo">Vidéos</button>
+      <button class="puce" data-filtre="Document">Documents</button>
+      <button class="puce" data-filtre="Question">Questions</button>
+    </div>
+    <div id="filActualite"></div>
+  </section>
+
+  <!-- EXPLORER -->
+  <section id="ecran-explorer" class="ecran">
+    <input id="rechercheExplorer" class="champ" type="search" placeholder="Recherche instantanée...">
+    <div id="suggestionsRecherche"></div>
+    <div class="grille2">
+      <select id="expPays" class="champ"></select>
+      <select id="expNiveau" class="champ"></select>
+      <select id="expClasse" class="champ"></select>
+      <select id="expMatiere" class="champ"></select>
+    </div>
+    <div id="expResultats"></div>
+  </section>
+
+  <!-- PUBLIER -->
+  <section id="ecran-publier" class="ecran">
+    <h2 class="titreSection">Publier</h2>
+    <div id="publierZone"></div>
+  </section>
+
+  <!-- QUESTIONS -->
+  <section id="ecran-questions" class="ecran">
+    <button class="btn jaune pleine" id="btnPoserQuestion" style="margin-bottom:10px;">Poser une question</button>
+    <div id="listeQuestions"></div>
+  </section>
+
+  <!-- GROUPES -->
+  <section id="ecran-groupes" class="ecran">
+    <div class="rangee" style="margin-bottom:10px;">
+      <button class="btn jaune" id="btnCreerGroupe">Créer un groupe d'études</button>
+      <input id="codeInvitation" class="champ" style="flex:1;" placeholder="Code d'invitation">
+      <button class="btn" id="btnRejoindreCode">Rejoindre</button>
+    </div>
+    <div id="listeGroupes"></div>
+  </section>
+
+  <!-- CLASSEMENT -->
+  <section id="ecran-classement" class="ecran">
+    <h2 class="titreSection">Classement des contributeurs</h2>
+    <div id="listeClassement"></div>
+  </section>
+
+  <!-- PROFIL -->
+  <section id="ecran-profil" class="ecran">
+    <div id="profilZone"></div>
+  </section>
+
+  <!-- NOTIFICATIONS -->
+  <section id="ecran-notifications" class="ecran">
+    <div class="rangee" style="margin-bottom:10px;">
+      <button class="btn gris" id="btnToutLire">Tout marquer comme lu</button>
+    </div>
+    <div id="listeNotifications"></div>
+  </section>
+
+  <!-- À PROPOS -->
+  <section id="ecran-apropos" class="ecran">
+    <h2 class="titreSection">À propos de JD SEM ÉDUCATION</h2>
+    <div class="carte" id="aproposContenu"></div>
+  </section>
+
+  <!-- PARAMÈTRES -->
+  <section id="ecran-parametres" class="ecran">
+    <h2 class="titreSection">Paramètres</h2>
+    <div class="carte">
+      <button class="btn pleine gris" id="btnModeSombre" style="margin-bottom:8px;">🌙 Mode sombre</button>
+      <button class="btn pleine gris" id="btnGrosTexte">🔠 Gros texte</button>
+    </div>
+  </section>
+
+  <!-- INVITER -->
+  <section id="ecran-inviter" class="ecran">
+    <h2 class="titreSection">Inviter mes camarades</h2>
+    <div class="carte">
+      <p class="meta" style="margin-bottom:10px;">Partage JD SEM ÉDUCATION avec tes camarades de <b id="inviterEtab">—</b>.</p>
+      <textarea id="messageInvitation" class="champ" readonly></textarea>
+      <button class="btn pleine jaune" id="btnPartagerInvitation">Partager sur WhatsApp</button>
+    </div>
+  </section>
+
+  <!-- MES FAVORIS -->
+  <section id="ecran-favoris" class="ecran">
+    <h2 class="titreSection">Mes favoris</h2>
+    <div id="listeFavoris"></div>
+  </section>
+
+  <!-- MES PUBLICATIONS -->
+  <section id="ecran-mespublications" class="ecran">
+    <h2 class="titreSection">Mes publications</h2>
+    <div id="listeMesPublications"></div>
+  </section>
+
+  <!-- MES TÉLÉCHARGEMENTS -->
+  <section id="ecran-mesdocuments" class="ecran">
+    <h2 class="titreSection">Mes téléchargements</h2>
+    <div id="listeMesTelechargements"></div>
+  </section>
+
+  <!-- DOCUMENT DÉTAIL -->
+  <section id="ecran-document" class="ecran">
+    <a class="retour" id="docRetour">← Retour</a>
+    <div id="docDetail"></div>
+  </section>
+
+  <!-- PORTAIL SECRET -->
+  <section id="ecran-admin" class="ecran">
+    <a class="retour" id="adminRetour">← Retour</a>
+    <h2 class="titreSection">👑 Portail du Fondateur</h2>
+    <div class="adminOnglets" id="adminOnglets">
+      <button data-admin="attente" class="actif">File d'attente</button>
+      <button data-admin="cours">Cours</button>
+      <button data-admin="signalements">Signalements</button>
+      <button data-admin="groupes">Groupes</button>
+      <button data-admin="users">Utilisateurs</button>
+      <button data-admin="annonce">Annonce</button>
+      <button data-admin="journal">Journal</button>
+    </div>
+    <div id="adminCorps"></div>
+  </section>
+
+</main>
+
+<!-- ===================== NAV BASSE ===================== -->
+<nav id="navBasse" style="display:none;">
+  <button data-nav="accueil" class="actif"><span class="ico">🏠</span>Accueil</button>
+  <button data-nav="explorer"><span class="ico">🔎</span>Explorer</button>
+  <button data-nav="publier"><span class="ico">⬆️</span>Publier</button>
+  <button data-nav="questions"><span class="ico">❓</span>Questions</button>
+  <button data-nav="profil"><span class="ico">👤</span>Profil</button>
+</nav>
+
+<!-- ===================== MODALE ===================== -->
+<div id="modaleFond">
+  <div id="modaleBoite">
+    <div id="modaleTitre"><span id="modaleTitreTexte"></span><button id="modaleFermer">×</button></div>
+    <div id="modaleCorps"></div>
+  </div>
+</div>
+
+<!-- ===================== RÉACTIONS POPUP ===================== -->
+<div class="reactPopup" id="reactPopup">
+  <button data-react="👍">👍</button>
+  <button data-react="🙏">🙏</button>
+  <button data-react="⭐">⭐</button>
+  <button data-react="💡">💡</button>
+  <button data-react="❓">❓</button>
+</div>
+
+<!-- ===================== TOAST ===================== -->
+<div id="toast"></div>
+
+<!-- ===================== FIREBASE SDK ===================== -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-storage-compat.js"></script>
+
+<script>
+/* =========================================================================
+   JD SEM ÉDUCATION — Logique complète
+   ========================================================================= */
+
+/* ===================== CONFIGURATION FIREBASE =====================
+   Configuration du projet Firebase JD SEM ÉDUCATION.
+   Les services Auth, Firestore et Storage sont initialisés ci-dessous.
+   Les fonctions nécessitent également l'activation des services et des règles
+   de sécurité correspondantes dans la console Firebase.
+   Aucune fonction n'est simulée.
+==================================================================== */
+const firebaseConfig = {
+  apiKey: "AIzaSyAtvWW1s-9eCqiOy5eWjE2vAyxTzC5F1X4",
+  authDomain: "jd-sem-education.firebaseapp.com",
+  projectId: "jd-sem-education",
+  storageBucket: "jd-sem-education.firebasestorage.app",
+  messagingSenderId: "314542359890",
+  appId: "1:314542359890:web:e2bed9ecfc63f71e16e68b"
+};
+
+const FIREBASE_CONFIGURE = !firebaseConfig.apiKey.includes("A_REMPLIR");
+
+let app, auth, db, storage;
+
+if(FIREBASE_CONFIGURE){
+  try {
+    app = firebase.initializeApp(firebaseConfig);
+    auth = firebase.auth();
+    db = firebase.firestore();
+    storage = firebase.storage();
+    // Persistance de session
+    auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
+  } catch(e){
+    console.error("Firebase init échoué", e);
+  }
+}
+
+/* ===================== CONSTANTES ===================== */
+const PAYS = ["Bénin","Togo","Côte d'Ivoire","Sénégal","Mali","Burkina Faso","Niger","Guinée","Cameroun","Gabon","Congo","RD Congo","Tchad","Centrafrique","Madagascar","Mauritanie","Djibouti","Comores","France","Belgique","Suisse","Canada"];
+const CLASSES = ["CP","CE1","CE2","CM1","CM2","6ème","5ème","4ème","3ème","Seconde A","Seconde C","Première A","Première B","Première C","Première D","Terminale A","Terminale B","Terminale C","Terminale D","Terminale E","Terminale F","Terminale G","Licence 1","Licence 2","Licence 3","Master 1","Master 2","Doctorat","BTS 1","BTS 2","Concours","Autre"];
+const MATIERES = ["Mathématiques","Physique-Chimie-Technologie","SVT","Français","Philosophie","Histoire-Géographie","Anglais","Espagnol","Allemand","Informatique","Économie","Comptabilité","Droit","Gestion","Marketing","Électrotechnique","Mécanique","Génie Civil","Médecine et Santé","Agronomie","Littérature","Arabe","Éducation Civique","Arts","Musique","Sport"];
+const TYPES_CONTRIBUTEUR = ["Épreuve","Corrigé","Résumé","Exercice"];
+const GRADES = [{nom:"Bronze",min:0},{nom:"Argent",min:50},{nom:"Or",min:150},{nom:"Diamant",min:300},{nom:"Légende",min:500}];
+const REACTIONS_EDU = ["👍","🙏","⭐","💡","❓"];
+const MAX_CHANGEMENTS_PHOTO = 3;
+const STORAGE_KEY = "jdsem_v2";
+
+/* ===================== ÉTAT GLOBAL ===================== */
+let ETAT = {
+  user: null,           // {uid, nom, prenom, email, telephone, pays, etablissement, classe, role, points, grade, statut, photoUrl, changementsPhoto:[]}
+  publications: [],
+  questions: [],
+  reponses: [],
+  groupes: [],
+  notifications: [],
+  favoris: [],
+  signalements: [],
+  annonces: [],
+  journal: [],
+  filtreFil: "Tout",
+  filtreExplorer: {pays:"",niveau:"",classe:"",matiere:"",recherche:""},
+  filtreGroupeActif: null
+};
+
+/* ===================== UTILITAIRES ===================== */
+function toast(message){
+  const t = document.getElementById("toast");
+  t.textContent = message;
+  t.classList.add("visible");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove("visible"), 2800);
+}
+
+function ouvrirModale(titre, html){
+  document.getElementById("modaleTitreTexte").textContent = titre;
+  document.getElementById("modaleCorps").innerHTML = html;
+  document.getElementById("modaleFond").classList.add("ouvert");
+}
+function fermerModale(){
+  document.getElementById("modaleFond").classList.remove("ouvert");
+}
+
+function gradeDe(points){
+  let g = GRADES[0];
+  for(const gr of GRADES){ if(points >= gr.min) g = gr; }
+  return g.nom;
+}
+
+function estFondateur(){
+  return ETAT.user && ETAT.user.role === "fondateur";
+}
+
+function initiales(prenom, nom){
+  const p = (prenom || "").trim().charAt(0).toUpperCase();
+  const n = (nom || "").trim().charAt(0).toUpperCase();
+  return (p + n) || "JD";
+}
+
+function couleurAvatar(uid){
+  const couleurs = ["#008751","#2563eb","#dc2626","#7c3aed","#ea580c","#0891b2","#16a34a","#db2777"];
+  let hash = 0;
+  for(let i = 0; i < (uid||"").length; i++) hash = (hash * 31 + uid.charCodeAt(i)) % couleurs.length;
+  return couleurs[Math.abs(hash)];
+}
+
+function avatarHTML(user, taille){
+  const t = taille || 40;
+  if(user && user.photoUrl){
+    return `<div class="avatar" style="width:${t}px;height:${t}px;"><img src="${user.photoUrl}" alt=""></div>`;
+  }
+  const bg = couleurAvatar(user ? user.uid : "JD");
+  const ini = user ? initiales(user.prenom, user.nom) : "JD";
+  return `<div class="avatar" style="width:${t}px;height:${t}px;background:${bg};">${ini}</div>`;
+}
+
+function dateRelative(ts){
+  if(!ts) return "";
+  const d = typeof ts === "number" ? ts : (ts.toMillis ? ts.toMillis() : Date.parse(ts));
+  const diff = Date.now() - d;
+  const min = Math.floor(diff / 60000);
+  if(min < 1) return "à l'instant";
+  if(min < 60) return `il y a ${min} min`;
+  const h = Math.floor(min / 60);
+  if(h < 24) return `il y a ${h} h`;
+  const j = Math.floor(h / 24);
+  if(j < 7) return `il y a ${j} j`;
+  return new Date(d).toLocaleDateString("fr-FR", {day:"2-digit", month:"short", year:"numeric"});
+}
+
+function traduireErreurFirebase(code){
+  const messages = {
+    "auth/user-not-found": "Aucun compte trouvé avec cet email.",
+    "auth/wrong-password": "Mot de passe incorrect.",
+    "auth/invalid-credential": "Email ou mot de passe incorrect.",
+    "auth/email-already-in-use": "Cet email est déjà utilisé. Clique sur « Aller à la connexion ».",
+    "auth/weak-password": "Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un signe (! @ # $ % & *).",
+    "auth/invalid-email": "L'adresse email est mal formée.",
+    "auth/network-request-failed": "Pas de connexion internet. Vérifie ton réseau.",
+    "auth/too-many-requests": "Trop de tentatives. Réessaie dans quelques minutes.",
+    "auth/user-disabled": "Ce compte a été suspendu par le Fondateur.",
+    "permission-denied": "Accès refusé. Vérifie tes droits ou reconnecte-toi."
+  };
+  return messages[code] || "Une erreur est survenue. Réessaie.";
+}
+
+/* ===================== VALIDATEUR MOT DE PASSE ===================== */
+function verifierMotDePasse(mdp){
+  return {
+    longueur: mdp.length >= 8,
+    majuscule: /[A-Z]/.test(mdp),
+    minuscule: /[a-z]/.test(mdp),
+    chiffre: /[0-9]/.test(mdp),
+    signe: /[!@#$%&*]/.test(mdp)
+  };
+}
+
+function majListeControle(mdp){
+  const v = verifierMotDePasse(mdp);
+  const ul = document.getElementById("listeControle");
+  if(!ul) return;
+  ul.innerHTML = `
+    <li class="${v.longueur?'ok':''}">8 caractères minimum</li>
+    <li class="${v.majuscule?'ok':''}">Une majuscule</li>
+    <li class="${v.minuscule?'ok':''}">Une minuscule</li>
+    <li class="${v.chiffre?'ok':''}">Un chiffre</li>
+    <li class="${v.signe?'ok':''}">Un signe (! @ # $ % & *)</li>`;
+}
+
+function motDePasseValide(mdp){
+  const v = verifierMotDePasse(mdp);
+  return v.longueur && v.majuscule && v.minuscule && v.chiffre && v.signe;
+}
+
+/* ===================== INITIALISATION ===================== */
+function demarrer(){
+  // Mode sombre automatique
+  if(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches){
+    document.body.classList.add("dark");
+  }
+  try {
+    const sombre = localStorage.getItem("jdsem_sombre");
+    if(sombre === "1") document.body.classList.add("dark");
+    if(sombre === "0") document.body.classList.remove("dark");
+  } catch(e){}
+
+  // Vérifier config Firebase
+  if(!FIREBASE_CONFIGURE){
+    document.getElementById("bandeauFirebase").style.display = "block";
+    document.getElementById("btnEntreeInscrire").disabled = true;
+    document.getElementById("btnEntreeConnecter").disabled = true;
+  }
+
+  binderEcranEntree();
+  binderMenu();
+  binderActualite();
+  binderProfil();
+  binderAdmin();
+
+  // Observer la session Firebase
+  if(FIREBASE_CONFIGURE && auth){
+    auth.onAuthStateChanged(async (user) => {
+      if(user){
+        await chargerProfil(user.uid);
+        entrerApplication();
+      } else {
+        ETAT.user = null;
+        afficherEcranEntree();
+      }
+    });
+  } else {
+    afficherEcranEntree();
+  }
+}
+
+function afficherEcranEntree(){
+  document.getElementById("ecranEntree").classList.remove("cache");
+  document.getElementById("header").style.display = "none";
+  document.getElementById("contenu").style.display = "none";
+  document.getElementById("navBasse").style.display = "none";
+}
+
+function entrerApplication(){
+  document.getElementById("ecranEntree").classList.add("cache");
+  document.getElementById("header").style.display = "flex";
+  document.getElementById("contenu").style.display = "block";
+  document.getElementById("navBasse").style.display = "flex";
+  rafraichirEntete();
+  rafraichirMenu();
+  afficherEcran("accueil");
+  chargerDonneesUtilisateur();
+}
+
+/* ===================== CHARGEMENT PROFIL ===================== */
+async function chargerProfil(uid){
+  try {
+    const doc = await db.collection("users").doc(uid).get();
+    if(doc.exists){
+      ETAT.user = {uid, ...doc.data()};
+      if(ETAT.user.statut === "suspendu" || ETAT.user.statut === "banni"){
+        toast("Ton compte est " + ETAT.user.statut + " par le Fondateur.");
+        if(ETAT.user.statut === "banni"){
+          await auth.signOut();
+          return;
+        }
+      }
+    }
+  } catch(e){
+    console.error("Profil introuvable", e);
+    toast(traduireErreurFirebase(e.code));
+  }
+}
+
+/* ===================== ÉCRAN D'ENTRÉE : INSCRIPTION / CONNEXION ===================== */
+function binderEcranEntree(){
+  document.getElementById("btnEntreeInscrire").onclick = () => ouvrirModaleInscription();
+  document.getElementById("btnEntreeConnecter").onclick = () => ouvrirModaleConnexion();
+}
+
+function ouvrirModaleInscription(){
+  const html = `
+    <label class="petit">Nom</label>
+    <input id="insNom" class="champ" placeholder="Ton nom">
+    <label class="petit">Prénom</label>
+    <input id="insPrenom" class="champ" placeholder="Ton prénom">
+    <label class="petit">Email</label>
+    <input id="insEmail" class="champ" type="email" placeholder="ton.email@exemple.com">
+    <div class="meta" id="errEmail" style="color:#dc2626; display:none;"></div>
+    <label class="petit">Téléphone</label>
+    <input id="insTel" class="champ" type="tel" placeholder="+229 90 00 00 00">
+    <div class="meta" id="errTel" style="color:#dc2626; display:none;"></div>
+    <label class="petit">Pays</label>
+    <select id="insPays" class="champ">${PAYS.map(p => `<option>${p}</option>`).join("")}</select>
+    <label class="petit">Ton collège / lycée / université</label>
+    <input id="insEtab" class="champ" placeholder="Ex: Lycée Béhanzin">
+    <label class="petit">Classe</label>
+    <select id="insClasse" class="champ">${CLASSES.map(c => `<option>${c}</option>`).join("")}</select>
+    <label class="petit">Mot de passe</label>
+    <div class="champMdp">
+      <input id="insMdp" class="champ" type="password" placeholder="Mot de passe fort">
+      <button class="oeil" id="oeilMdp1" type="button">👁️</button>
+    </div>
+    <ul id="listeControle"></ul>
+    <label class="petit">Confirmation</label>
+    <input id="insMdp2" class="champ" type="password" placeholder="Confirme le mot de passe">
+    <div class="meta" id="errConfirm" style="color:#dc2626; display:none;">Les deux mots de passe ne correspondent pas.</div>
+    <label style="display:flex; gap:8px; align-items:flex-start; margin-bottom:10px; font-size:13px;">
+      <input type="checkbox" id="insCharte" style="margin-top:3px;">
+      <span>J'ai lu et j'accepte les <b>Conditions d'utilisation</b> et la <b>Charte de sérieux scolaire</b> de JD SEM ÉDUCATION : aucun contenu de blague, de moquerie ou de divertissement.</span>
+    </label>
+    <button class="btn pleine jaune" id="btnValiderInscription">Créer mon compte</button>
+    <div class="meta" id="errInscription" style="color:#dc2626; margin-top:8px; display:none;"></div>
+  `;
+  ouvrirModale("Inscription", html);
+
+  document.getElementById("insMdp").oninput = e => majListeControle(e.target.value);
+  document.getElementById("oeilMdp1").onclick = () => {
+    const i = document.getElementById("insMdp");
+    i.type = i.type === "password" ? "text" : "password";
+  };
+  document.getElementById("insEmail").oninput = e => {
+    const val = e.target.value;
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    document.getElementById("errEmail").style.display = (val && !ok) ? "block" : "none";
+    document.getElementById("errEmail").textContent = "L'adresse email est mal formée.";
+  };
+  document.getElementById("insTel").oninput = e => {
+    const val = e.target.value.replace(/\D/g,"");
+    document.getElementById("errTel").style.display = (val && val.length < 8) ? "block" : "none";
+    document.getElementById("errTel").textContent = "Le téléphone semble incomplet.";
+  };
+  document.getElementById("insMdp2").oninput = e => {
+    const m1 = document.getElementById("insMdp").value;
+    document.getElementById("errConfirm").style.display = (e.target.value && e.target.value !== m1) ? "block" : "none";
+  };
+  document.getElementById("btnValiderInscription").onclick = gererInscription;
+}
+
+async function gererInscription(){
+  const err = document.getElementById("errInscription");
+  err.style.display = "none";
+
+  const nom = document.getElementById("insNom").value.trim();
+  const prenom = document.getElementById("insPrenom").value.trim();
+  const email = document.getElementById("insEmail").value.trim();
+  const tel = document.getElementById("insTel").value.trim();
+  const pays = document.getElementById("insPays").value;
+  const etab = document.getElementById("insEtab").value.trim();
+  const classe = document.getElementById("insClasse").value;
+  const mdp = document.getElementById("insMdp").value;
+  const mdp2 = document.getElementById("insMdp2").value;
+  const charte = document.getElementById("insCharte").checked;
+
+  if(!nom || !prenom || !email || !tel || !etab){
+    err.textContent = "Tous les champs sont obligatoires."; err.style.display = "block"; return;
+  }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    err.textContent = "L'adresse email est mal formée."; err.style.display = "block"; return;
+  }
+  if(!motDePasseValide(mdp)){
+    err.textContent = "Le mot de passe doit être fort : 8 caractères, une majuscule, une minuscule, un chiffre et un signe."; err.style.display = "block"; return;
+  }
+  if(mdp !== mdp2){
+    err.textContent = "Les deux mots de passe ne correspondent pas."; err.style.display = "block"; return;
+  }
+  if(!charte){
+    err.textContent = "Tu dois accepter la Charte de sérieux scolaire."; err.style.display = "block"; return;
+  }
+
+  try {
+    const cred = await auth.createUserWithEmailAndPassword(email, mdp);
+    const uid = cred.user.uid;
+    await db.collection("users").doc(uid).set({
+      uid, nom, prenom, email, telephone: tel, pays, etablissement: etab, classe,
+      role: "eleve", points: 0, grade: "Bronze", statut: "actif",
+      photoUrl: "", changementsPhoto: [], dateInscription: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    fermerModale();
+    toast(`Bienvenue ${prenom} ! Ton compte est créé.`);
+  } catch(e){
+    if(e.code === "auth/email-already-in-use"){
+      err.innerHTML = "Cet email est déjà utilisé. <button id='btnAllerConnexion' style='color:var(--vert); font-weight:700; text-decoration:underline;'>Aller à la connexion</button>";
+      err.style.display = "block";
+      document.getElementById("btnAllerConnexion").onclick = () => {
+        fermerModale();
+        ouvrirModaleConnexion(email);
+      };
+    } else {
+      err.textContent = traduireErreurFirebase(e.code);
+      err.style.display = "block";
+    }
+  }
+}
+
+function ouvrirModaleConnexion(emailPrefill){
+  const html = `
+    <label class="petit">Email</label>
+    <input id="conEmail" class="champ" type="email" placeholder="ton.email@exemple.com" value="${emailPrefill || ''}">
+    <label class="petit">Mot de passe</label>
+    <div class="champMdp">
+      <input id="conMdp" class="champ" type="password" placeholder="Mot de passe">
+      <button class="oeil" id="oeilMdp2" type="button">👁️</button>
+    </div>
+    <button class="btn pleine" id="btnValiderConnexion" style="margin-bottom:8px;">Se connecter</button>
+    <button class="btn pleine gris" id="btnOuvrirMdpOublie">Mot de passe oublié ?</button>
+    <div class="meta" id="errConnexion" style="color:#dc2626; margin-top:8px; display:none;"></div>
+  `;
+  ouvrirModale("Connexion", html);
+  document.getElementById("oeilMdp2").onclick = () => {
+    const i = document.getElementById("conMdp");
+    i.type = i.type === "password" ? "text" : "password";
+  };
+  document.getElementById("btnValiderConnexion").onclick = gererConnexion;
+  document.getElementById("btnOuvrirMdpOublie").onclick = ouvrirModaleMdpOublie;
+}
+
+async function gererConnexion(){
+  const err = document.getElementById("errConnexion");
+  err.style.display = "none";
+  const email = document.getElementById("conEmail").value.trim();
+  const mdp = document.getElementById("conMdp").value;
+  if(!email || !mdp){ err.textContent = "Email et mot de passe obligatoires."; err.style.display = "block"; return; }
+  try {
+    await auth.signInWithEmailAndPassword(email, mdp);
+    fermerModale();
+    toast("Connexion réussie. Bon retour !");
+  } catch(e){
+    err.textContent = traduireErreurFirebase(e.code);
+    err.style.display = "block";
+  }
+}
+
+function ouvrirModaleMdpOublie(){
+  const html = `
+    <p class="meta" style="margin-bottom:10px;">Entre ton email. Tu recevras un lien sécurisé pour définir un nouveau mot de passe. Le nouveau mot de passe devra aussi respecter la règle forte : 8 caractères, une majuscule, une minuscule, un chiffre et un signe.</p>
+    <label class="petit">Email</label>
+    <input id="oublieEmail" class="champ" type="email" placeholder="ton.email@exemple.com">
+    <button class="btn pleine jaune" id="btnEnvoyerLien">Recevoir le lien de réinitialisation</button>
+    <div class="meta" id="msgOublie" style="margin-top:10px; display:none;"></div>
+    <div class="meta" id="compteurRenvoi" style="margin-top:6px; display:none; color:var(--texte-doux);"></div>
+  `;
+  ouvrirModale("Mot de passe oublié", html);
+  document.getElementById("btnEnvoyerLien").onclick = async () => {
+    const email = document.getElementById("oublieEmail").value.trim();
+    if(!email){ toast("Entre ton email."); return; }
+    const btn = document.getElementById("btnEnvoyerLien");
+    btn.disabled = true;
+    btn.textContent = "Envoi en cours...";
+    try {
+      await auth.sendPasswordResetEmail(email);
+    } catch(e){
+      // On affiche toujours le même message, même si l'email n'existe pas
+    }
+    document.getElementById("msgOublie").style.display = "block";
+    document.getElementById("msgOublie").textContent = "Si cet email est inscrit, tu vas recevoir un lien de réinitialisation. Vérifie ta boîte de réception et tes spams.";
+    // Compte à rebours 60 s
+    let reste = 60;
+    const compteur = document.getElementById("compteurRenvoi");
+    compteur.style.display = "block";
+    const timer = setInterval(() => {
+      reste--;
+      if(reste <= 0){
+        clearInterval(timer);
+        btn.disabled = false;
+        btn.textContent = "Recevoir le lien de réinitialisation";
+        compteur.style.display = "none";
+      } else {
+        compteur.textContent = `Renvoi possible dans ${reste} s`;
+      }
+    }, 1000);
+  };
+}
+
+/* ===================== EN-TÊTE ===================== */
+function rafraichirEntete(){
+  const u = ETAT.user;
+  if(!u) return;
+  const photo = document.getElementById("photoEntete");
+  if(u.photoUrl){
+    photo.innerHTML = `<img src="${u.photoUrl}" alt="">`;
+  } else {
+    photo.style.background = couleurAvatar(u.uid);
+    photo.style.color = "#fff";
+    photo.textContent = initiales(u.prenom, u.nom);
+  }
+  document.getElementById("titreApp").innerHTML = `<b>${u.prenom} ${u.nom}</b><span>${u.classe} • ${u.etablissement}</span>`;
+  rafraichirBadgeNotifs();
+}
+
+function rafraichirBadgeNotifs(){
+  if(!ETAT.user) return;
+  const nonLues = ETAT.notifications.filter(n => !n.lue).length;
+  const badge = document.getElementById("badgeNotif");
+  if(nonLues > 0){ badge.style.display = "flex"; badge.textContent = nonLues; }
+  else badge.style.display = "none";
+}
+
+/* ===================== MENU LATÉRAL ===================== */
+function binderMenu(){
+  document.getElementById("btnMenu").onclick = ouvrirMenu;
+  document.getElementById("menuFond").onclick = fermerMenu;
+  document.getElementById("zoneIdentite").onclick = () => afficherEcran("profil");
+  document.getElementById("btnCloche").onclick = () => afficherEcran("notifications");
+  // 5 taps sur la photo de l'en-tête = portail secret
+  let taps = 0, dernierTap = 0;
+  document.getElementById("photoEntete").addEventListener("click", e => {
+    e.stopPropagation();
+    const now = Date.now();
+    if(now - dernierTap > 1500) taps = 0;
+    taps++;
+    dernierTap = now;
+    if(taps >= 5){
+      taps = 0;
+      ouvrirPortailSecret();
+    }
+  });
+
+  // Glissement du doigt pour ouvrir le menu
+  let toucheX = 0, toucheY = 0;
+  document.addEventListener("touchstart", e => {
+    toucheX = e.touches[0].clientX;
+    toucheY = e.touches[0].clientY;
+  }, {passive:true});
+  document.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].clientX - toucheX;
+    const dy = e.changedTouches[0].clientY - toucheY;
+    if(toucheX < 30 && dx > 60 && Math.abs(dy) < 50){
+      ouvrirMenu();
+    }
+  }, {passive:true});
+
+  // Nav basse
+  document.querySelectorAll("#navBasse button").forEach(b => {
+    b.onclick = () => afficherEcran(b.dataset.nav);
+  });
+}
+
+function ouvrirMenu(){
+  document.getElementById("menuLateral").classList.add("ouvert");
+  document.getElementById("menuFond").classList.add("ouvert");
+  rafraichirMenu();
+}
+function fermerMenu(){
+  document.getElementById("menuLateral").classList.remove("ouvert");
+  document.getElementById("menuFond").classList.remove("ouvert");
+}
+
+function rafraichirMenu(){
+  const u = ETAT.user;
+  if(!u) return;
+  document.getElementById("menuAvatar").innerHTML = u.photoUrl
+    ? `<img src="${u.photoUrl}" alt="">`
+    : initiales(u.prenom, u.nom);
+  if(!u.photoUrl) document.getElementById("menuAvatar").style.background = couleurAvatar(u.uid);
+  document.getElementById("menuNom").textContent = `${u.prenom} ${u.nom}`;
+  document.getElementById("menuClasse").textContent = u.classe;
+  document.getElementById("menuEtab").textContent = u.etablissement;
+  document.getElementById("menuGrade").textContent = gradeDe(u.points);
+
+  // Liste des fonctions du menu (extensible facilement)
+  const fonctions = [
+    {ico:"🏠", nom:"Accueil", action:() => afficherEcran("accueil")},
+    {ico:"📚", nom:"Documents", action:() => afficherEcran("explorer")},
+    {ico:"⬆️", nom:"Publier", action:() => afficherEcran("publier")},
+    {ico:"❓", nom:"Questions et Réponses", action:() => afficherEcran("questions")},
+    {ico:"👥", nom:"Groupes d'études", action:() => afficherEcran("groupes")},
+    {ico:"🏆", nom:"Classement des contributeurs", action:() => afficherEcran("classement")},
+    {ico:"🔔", nom:"Notifications", badge: ETAT.notifications.filter(n => !n.lue).length, action:() => afficherEcran("notifications")},
+    {sep:true},
+    {ico:"👤", nom:"Mon Profil", action:() => afficherEcran("profil")},
+    {ico:"📄", nom:"Mes publications", action:() => afficherEcran("mespublications")},
+    {ico:"⭐", nom:"Mes favoris", action:() => afficherEcran("favoris")},
+    {ico:"⬇️", nom:"Mes téléchargements", action:() => afficherEcran("mesdocuments")},
+    {sep:true},
+    {ico:"🤝", nom:"Inviter mes camarades", action:() => afficherEcran("inviter")},
+    {ico:"ℹ️", nom:"À propos et Charte", action:() => afficherEcran("apropos")},
+    {ico:"⚙️", nom:"Paramètres", action:() => afficherEcran("parametres")},
+    {ico:"💬", nom:"Aide et contact du Fondateur", action:() => ouvrirModale("Contact du Fondateur", `<p class="meta">Écris au Fondateur via l'email indiqué dans la page À propos. Il répond en priorité aux élèves bloqués.</p>`)},
+    {sep:true},
+    {ico:"🚪", nom:"Se déconnecter", action: gererDeconnexion}
+  ];
+
+  const cont = document.getElementById("menuListe");
+  cont.innerHTML = "";
+  fonctions.forEach(f => {
+    if(f.sep){
+      const d = document.createElement("div");
+      d.className = "menuSep";
+      cont.appendChild(d);
+      return;
+    }
+    const b = document.createElement("button");
+    b.className = "menuItem";
+    b.innerHTML = `<span class="ico">${f.ico}</span><span>${f.nom}</span>${f.badge ? `<span class="badgeMenu">${f.badge}</span>` : ''}`;
+    b.onclick = () => { fermerMenu(); f.action(); };
+    cont.appendChild(b);
+  });
+}
+
+function gererDeconnexion(){
+  ouvrirModale("Se déconnecter", `
+    <p style="margin-bottom:12px;">Veux-tu vraiment te déconnecter de JD SEM ÉDUCATION ?</p>
+    <button class="btn pleine rouge" id="btnConfirmDeconnexion" style="margin-bottom:8px;">Oui, me déconnecter</button>
+    <button class="btn pleine gris" id="btnAnnulerDeconnexion">Annuler</button>`);
+  document.getElementById("btnConfirmDeconnexion").onclick = async () => {
+    await auth.signOut();
+    fermerModale();
+    toast("Tu es déconnecté.");
+  };
+  document.getElementById("btnAnnulerDeconnexion").onclick = fermerModale;
+}
+
+/* ===================== NAVIGATION ÉCRANS ===================== */
+function afficherEcran(nom){
+  document.querySelectorAll(".ecran").forEach(e => e.classList.remove("actif"));
+  const cible = document.getElementById("ecran-" + nom);
+  if(cible) cible.classList.add("actif");
+  document.querySelectorAll("#navBasse button").forEach(b => {
+    b.classList.toggle("actif", b.dataset.nav === nom);
+  });
+  window.scrollTo({top:0, behavior:"instant"});
+  if(nom === "accueil") rafraichirFil();
+  if(nom === "explorer") rafraichirExplorer();
+  if(nom === "questions") rafraichirQuestions();
+  if(nom === "profil") rafraichirProfil();
+  if(nom === "notifications") rafraichirNotifications();
+  if(nom === "groupes") rafraichirGroupes();
+  if(nom === "classement") rafraichirClassement();
+  if(nom === "favoris") rafraichirFavoris();
+  if(nom === "mespublications") rafraichirMesPublications();
+  if(nom === "apropos") rafraichirApropos();
+  if(nom === "inviter") rafraichirInviter();
+}
+
+/* ===================== CHARGEMENT DONNÉES UTILISATEUR ===================== */
+async function chargerDonneesUtilisateur(){
+  if(!FIREBASE_CONFIGURE) return;
+  try {
+    const [pubSnap, qSnap, gSnap, nSnap, fSnap] = await Promise.all([
+      db.collection("publications").orderBy("date","desc").limit(80).get(),
+      db.collection("questions").orderBy("date","desc").limit(50).get(),
+      db.collection("groupes").limit(50).get(),
+      db.collection("notifications").where("userId","==",ETAT.user.uid).orderBy("date","desc").limit(30).get(),
+      db.collection("favoris").where("userId","==",ETAT.user.uid).get()
+    ]);
+    ETAT.publications = pubSnap.docs.map(d => ({id:d.id, ...d.data()})).filter(p =>
+      p.statut === "valide" || p.auteurId === ETAT.user.uid || estFondateur()
+    );
+    ETAT.questions = qSnap.docs.map(d => ({id:d.id, ...d.data()}));
+    ETAT.groupes = gSnap.docs.map(d => ({id:d.id, ...d.data()}));
+    ETAT.notifications = nSnap.docs.map(d => ({id:d.id, ...d.data()}));
+    ETAT.favoris = fSnap.docs.map(d => ({id:d.id, ...d.data()}));
+    rafraichirFil();
+    rafraichirBadgeNotifs();
+  } catch(e){
+    console.error("Chargement données", e);
+  }
+}
+
+/* ===================== ACTUALITÉ ===================== */
+function binderActualite(){
+  document.getElementById("btnOuvrirCreer").onclick = () => afficherEcran("publier");
+  document.querySelectorAll("#boutonsCreer button").forEach(b => {
+    b.onclick = () => ouvrirModaleCreation(b.dataset.type);
+  });
+  document.querySelectorAll("#filtresFil button").forEach(b => {
+    b.onclick = () => {
+      ETAT.filtreFil = b.dataset.filtre;
+      document.querySelectorAll("#filtresFil button").forEach(x => x.classList.toggle("actif", x === b));
+      rafraichirFil();
+    };
+  });
+}
+
+function rafraichirFil(){
+  rafraichirStories();
+  // Avatar de la zone de création
+  if(ETAT.user) document.getElementById("avatarCreer").innerHTML = ETAT.user.photoUrl
+    ? `<img src="${ETAT.user.photoUrl}" alt="">`
+    : initiales(ETAT.user.prenom, ETAT.user.nom);
+
+  let pubs = ETAT.publications.slice();
+  if(ETAT.filtreFil !== "Tout"){
+    pubs = pubs.filter(p => p.type === ETAT.filtreFil);
+  }
+  // Tri : épinglées d'abord, puis date
+  pubs.sort((a,b) => {
+    if(a.epinglee && !b.epinglee) return -1;
+    if(!a.epinglee && b.epinglee) return 1;
+    return (b.date?.toMillis?.() || b.date || 0) - (a.date?.toMillis?.() || a.date || 0);
+  });
+
+  const cont = document.getElementById("filActualite");
+  if(pubs.length === 0){
+    cont.innerHTML = `<div class="vide">Aucune publication pour le moment. Sois le premier à partager un exercice utile à tes camarades.</div>`;
+    return;
+  }
+  cont.innerHTML = pubs.map(p => cartePublicationHTML(p)).join("");
+  binderCartesPublications();
+}
+
+function rafraichirStories(){
+  const stories = [
+    {ico:"💡", nom:"Astuce du jour"},
+    {ico:"📝", nom:"Épreuve du jour"},
+    {ico:"🏆", nom:"Meilleur contributeur"},
+    {ico:"📢", nom:"Annonce du Fondateur"}
+  ];
+  document.getElementById("stories").innerHTML = stories.map(s => `
+    <div class="story" data-story="${s.nom}">
+      <span class="icoStory">${s.ico}</span>
+      ${s.nom}
+    </div>`).join("");
+  document.querySelectorAll(".story").forEach(el => {
+    el.onclick = () => {
+      const nom = el.dataset.story;
+      if(nom === "Annonce du Fondateur"){
+        ouvrirModale("Annonce du Fondateur", `<p>${ETAT.annonces[0]?.texte || "Aucune annonce pour le moment."}</p>`);
+      } else if(nom === "Meilleur contributeur"){
+        afficherEcran("classement");
+      } else {
+        toast("Story éducative : " + nom);
+      }
+    };
+  });
+}
+
+function cartePublicationHTML(p){
+  const auteur = p.auteur || {prenom:"?", nom:"?", classe:"", etablissement:""};
+  const estVerifie = auteur.role === "fondateur" || ["Or","Diamant","Légende"].includes(gradeDe(auteur.points || 0));
+  const reactions = p.reactions || {};
+  const mesReactions = reactions[ETAT.user.uid] || "";
+  let contenuHTML = "";
+
+  if(p.type === "Texte"){
+    contenuHTML = `<div class="pubContenu">${p.description || ""}</div>`;
+    if(p.correction){
+      contenuHTML += `<button class="btn gris pleine" data-voir-correction="${p.id}" style="margin-top:8px;">Voir la correction</button>
+        <div class="pubCorrection" id="corr-${p.id}" style="display:none;">${p.correction}</div>`;
+    }
+  } else if(p.type === "Photo"){
+    const photos = p.photos || [];
+    contenuHTML = `<div class="pubPhotos">${photos.map(url => `<img src="${url}" data-zoom="${url}" alt="">`).join("")}</div>`;
+    if(p.description) contenuHTML += `<div class="pubContenu" style="margin-top:8px;">${p.description}</div>`;
+  } else if(p.type === "Vidéo"){
+    contenuHTML = `<div class="pubVideo"><video src="${p.videoUrl}" controls preload="metadata"></video></div>`;
+    if(p.description) contenuHTML += `<div class="pubContenu" style="margin-top:8px;">${p.description}</div>`;
+  } else if(p.type === "Document"){
+    contenuHTML = `<div class="pubDoc"><span style="font-size:24px;">📄</span><div><b>${p.titre || "Document"}</b><br><small class="meta">${p.fichierNom || ""}</small></div></div>`;
+  }
+
+  const nbReactions = Object.keys(reactions).length;
+  const nbCommentaires = (p.commentaires || []).length;
+
+  return `
+    <div class="cartePublication" data-pub="${p.id}">
+      <div class="pubEntete">
+        ${avatarHTML(auteur, 42)}
+        <div class="infos">
+          <b>${auteur.prenom || ""} ${auteur.nom || ""} ${estVerifie ? '<span class="badge verifie">✓</span>' : ''}</b>
+          <small>${auteur.classe || ""} • ${auteur.etablissement || ""} • ${dateRelative(p.date)}</small>
+        </div>
+        ${p.epinglee ? '<span class="badge statut-valide">Épinglée</span>' : ''}
+      </div>
+      <div class="pubTitre">${p.titre || ""}</div>
+      <div class="pubBadges">
+        ${p.matiere ? `<span class="badge resume">${p.matiere}</span>` : ''}
+        ${p.classe ? `<span class="badge cours">${p.classe}</span>` : ''}
+        ${p.type ? `<span class="badge exercice">${p.type}</span>` : ''}
+        ${p.statut === "en_attente" ? `<span class="badge statut-attente">En attente</span>` : ''}
+      </div>
+      ${contenuHTML}
+      ${nbReactions > 0 ? `<div class="reactionsBar"><span class="meta">${nbReactions} réaction(s) • ${nbCommentaires} commentaire(s)</span></div>` : ''}
+      <div class="pubActions">
+        <button data-react-pub="${p.id}">😀 Réagir</button>
+        <button data-commenter="${p.id}">💬 Commenter</button>
+        <button data-partager="${p.id}">📤 Partager</button>
+        <button data-telecharger="${p.id}">⬇️ Télécharger</button>
+      </div>
+      <div class="commentairesZone" id="comm-${p.id}" style="display:none;"></div>
+    </div>`;
+}
+
+function binderCartesPublications(){
+  // Voir correction
+  document.querySelectorAll("[data-voir-correction]").forEach(b => {
+    b.onclick = () => {
+      const zone = document.getElementById("corr-" + b.dataset.voirCorrection);
+      if(zone){ zone.style.display = zone.style.display === "none" ? "block" : "none"; }
+    };
+  });
+  // Zoom photo
+  document.querySelectorAll("[data-zoom]").forEach(img => {
+    img.onclick = () => ouvrirModale("Photo", `<img src="${img.dataset.zoom}" style="width:100%; border-radius:12px;">`);
+  });
+  // Réagir
+  document.querySelectorAll("[data-react-pub]").forEach(b => {
+    b.onclick = () => ouvrirPopupReactions(b, b.dataset.reactPub);
+  });
+  // Commenter
+  document.querySelectorAll("[data-commenter]").forEach(b => {
+    b.onclick = () => {
+      const zone = document.getElementById("comm-" + b.dataset.commenter);
+      zone.style.display = zone.style.display === "none" ? "block" : "none";
+      if(zone.style.display === "block") afficherCommentaires(b.dataset.commenter);
+    };
+  });
+  // Partager
+  document.querySelectorAll("[data-partager]").forEach(b => {
+    b.onclick = () => partagerPublication(b.dataset.partager);
+  });
+  // Télécharger
+  document.querySelectorAll("[data-telecharger]").forEach(b => {
+    b.onclick = () => telechargerPublication(b.dataset.telecharger);
+  });
+}
+
+function ouvrirPopupReactions(btn, pubId){
+  const popup = document.getElementById("reactPopup");
+  const rect = btn.getBoundingClientRect();
+  popup.style.top = (rect.top - 60) + "px";
+  popup.style.left = Math.min(rect.left, window.innerWidth - 240) + "px";
+  popup.classList.add("ouvert");
+  popup.querySelectorAll("button").forEach(b => {
+    b.onclick = async () => {
+      const emoji = b.dataset.react;
+      popup.classList.remove("ouvert");
+      await reagirPublication(pubId, emoji);
+    };
+  });
+  setTimeout(() => {
+    document.addEventListener("click", function fermer(e){
+      if(!popup.contains(e.target)){ popup.classList.remove("ouvert"); document.removeEventListener("click", fermer); }
+    });
+  }, 100);
+}
+
+async function reagirPublication(pubId, emoji){
+  if(!FIREBASE_CONFIGURE) return;
+  const pub = ETAT.publications.find(p => p.id === pubId);
+  if(!pub) return;
+  const reactions = pub.reactions || {};
+  if(reactions[ETAT.user.uid] === emoji){
+    delete reactions[ETAT.user.uid];
+  } else {
+    reactions[ETAT.user.uid] = emoji;
+  }
+  pub.reactions = reactions;
+  await db.collection("publications").doc(pubId).update({reactions});
+  rafraichirFil();
+}
+
+async function afficherCommentaires(pubId){
+  const zone = document.getElementById("comm-" + pubId);
+  const pub = ETAT.publications.find(p => p.id === pubId);
+  if(!pub) return;
+  const coms = pub.commentaires || [];
+  zone.innerHTML = `
+    <div class="carte" style="padding:10px; background:var(--fond);">
+      <textarea class="champ" id="newComm-${pubId}" placeholder="Écris un commentaire..."></textarea>
+      <button class="btn pleine" data-envoyer-comm="${pubId}">Envoyer</button>
+    </div>
+    ${coms.map(c => `
+      <div class="carte" style="padding:10px; margin-top:6px;">
+        <div style="display:flex; gap:8px; align-items:flex-start;">
+          ${avatarHTML(c.auteur, 32)}
+          <div style="flex:1;">
+            <b style="font-size:13px;">${c.auteur.prenom} ${c.auteur.nom}</b>
+            <div class="meta">${dateRelative(c.date)}</div>
+            <div style="margin-top:4px;">${c.texte}</div>
+          </div>
+        </div>
+      </div>`).join("")}`;
+  document.querySelectorAll(`[data-envoyer-comm="${pubId}"]`).forEach(b => {
+    b.onclick = async () => {
+      const txt = document.getElementById("newComm-" + pubId).value.trim();
+      if(!txt) return;
+      const nouveau = {
+        id: Date.now().toString(),
+        auteur: {uid:ETAT.user.uid, prenom:ETAT.user.prenom, nom:ETAT.user.nom, photoUrl:ETAT.user.photoUrl, classe:ETAT.user.classe},
+        texte: txt,
+        date: Date.now()
+      };
+      pub.commentaires = [...(pub.commentaires || []), nouveau];
+      await db.collection("publications").doc(pubId).update({commentaires: pub.commentaires});
+      afficherCommentaires(pubId);
+    };
+  });
+}
+
+function partagerPublication(pubId){
+  const pub = ETAT.publications.find(p => p.id === pubId);
+  if(!pub) return;
+  const texte = `${pub.titre || ""}\n${pub.classe || ""} • ${pub.matiere || ""}\n\nJD SEM ÉDUCATION — La mémoire des élèves d'Afrique francophone`;
+  const url = "https://wa.me/?text=" + encodeURIComponent(texte);
+  window.open(url, "_blank");
+}
+
+async function telechargerPublication(pubId){
+  const pub = ETAT.publications.find(p => p.id === pubId);
+  if(!pub) return;
+  try {
+    if(pub.type === "Texte"){
+      const contenu = `JD SEM ÉDUCATION\nLa mémoire des élèves d'Afrique francophone\n\nTitre : ${pub.titre}\nMatière : ${pub.matiere}\nClasse : ${pub.classe}\nAuteur : ${pub.auteur?.prenom} ${pub.auteur?.nom}\nDate : ${new Date().toLocaleDateString("fr-FR")}\n\n${pub.description}\n\n${pub.correction ? "CORRECTION\n" + pub.correction : ""}`;
+      const blob = new Blob([contenu], {type:"text/plain;charset=utf-8"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `JDSEM_${pub.classe}_${pub.matiere}_${pub.type}_${pub.titre}.txt`;
+      a.click();
+      toast("Téléchargement terminé, vérifie ton dossier Téléchargements.");
+      await db.collection("publications").doc(pubId).update({telechargements: firebase.firestore.FieldValue.increment(1)});
+    } else if(pub.type === "Photo" && pub.photos){
+      for(const url of pub.photos){
+        const a = document.createElement("a");
+        a.href = url; a.download = ""; a.click();
+      }
+      toast("Téléchargement terminé, vérifie ton dossier Téléchargements.");
+    } else if(pub.type === "Vidéo"){
+      const a = document.createElement("a");
+      a.href = pub.videoUrl; a.download = ""; a.click();
+      toast("Téléchargement terminé, vérifie ton dossier Téléchargements.");
+    } else if(pub.type === "Document"){
+      const a = document.createElement("a");
+      a.href = pub.fichierUrl; a.download = ""; a.click();
+      toast("Téléchargement terminé, vérifie ton dossier Téléchargements.");
+    }
+  } catch(e){
+    toast("Téléchargement impossible.");
+  }
+}
+
+/* ===================== CRÉATION DE PUBLICATION ===================== */
+function ouvrirModaleCreation(type){
+  const html = `
+    <label class="petit">Titre</label>
+    <input id="pubTitre" class="champ" placeholder="Ex: Épreuve de Maths BAC 2024">
+    <label class="petit">Matière</label>
+    <select id="pubMatiere" class="champ">${MATIERES.map(m => `<option>${m}</option>`).join("")}</select>
+    <label class="petit">Classe</label>
+    <select id="pubClasse" class="champ">${CLASSES.map(c => `<option>${c}</option>`).join("")}</select>
+    <label class="petit">Chapitre (facultatif)</label>
+    <input id="pubChapitre" class="champ" placeholder="Ex: Fonctions log">
+    ${type === "Texte" ? `
+      <label class="petit">Énoncé</label>
+      <textarea id="pubDesc" class="champ" placeholder="Énoncé complet..."></textarea>
+      <label class="petit">Correction (masquée par défaut)</label>
+      <textarea id="pubCorr" class="champ" placeholder="Correction détaillée..."></textarea>
+    ` : type === "Photo" ? `
+      <label class="petit">Photos (plusieurs possibles)</label>
+      <input id="pubPhotos" type="file" accept="image/*" multiple class="champ">
+      <label class="petit">Description</label>
+      <textarea id="pubDesc" class="champ"></textarea>
+    ` : type === "Vidéo" ? `
+      <label class="petit">Vidéo (max 100 Mo)</label>
+      <input id="pubVideo" type="file" accept="video/*" class="champ">
+      <progress id="progresVideo" max="100" value="0" style="width:100%; display:none;"></progress>
+      <label class="petit">Description</label>
+      <textarea id="pubDesc" class="champ"></textarea>
+    ` : `
+      <label class="petit">Document PDF ou fichier</label>
+      <input id="pubDoc" type="file" accept="application/pdf" class="champ">
+      <label class="petit">Description</label>
+      <textarea id="pubDesc" class="champ"></textarea>
+    `}
+    <p class="meta" style="margin:10px 0;">En publiant, tu certifies que ton contenu respecte la Charte de sérieux scolaire : aucun contenu de blague, de moquerie ou de divertissement.</p>
+    <button class="btn pleine jaune" id="btnPublier">Publier</button>
+    <div class="meta" id="errPub" style="color:#dc2626; display:none; margin-top:8px;"></div>
+  `;
+  ouvrirModale(`Nouvelle publication — ${type}`, html);
+  document.getElementById("btnPublier").onclick = () => publierContenu(type);
+}
+
+async function publierContenu(type){
+  const err = document.getElementById("errPub");
+  err.style.display = "none";
+  const titre = document.getElementById("pubTitre").value.trim();
+  const matiere = document.getElementById("pubMatiere").value;
+  const classe = document.getElementById("pubClasse").value;
+  const chapitre = document.getElementById("pubChapitre").value.trim();
+  const desc = document.getElementById("pubDesc")?.value.trim() || "";
+  const corr = document.getElementById("pubCorr")?.value.trim() || "";
+
+  if(!titre){ err.textContent = "Le titre est obligatoire."; err.style.display = "block"; return; }
+
+  const estFond = estFondateur();
+  const statut = estFond ? "valide" : "en_attente";
+
+  const base = {
+    titre, matiere, classe, chapitre, description: desc, type,
+    auteurId: ETAT.user.uid,
+    auteur: {uid:ETAT.user.uid, prenom:ETAT.user.prenom, nom:ETAT.user.nom, photoUrl:ETAT.user.photoUrl, classe:ETAT.user.classe, etablissement:ETAT.user.etablissement, points:ETAT.user.points, role:ETAT.user.role},
+    statut, date: firebase.firestore.FieldValue.serverTimestamp(),
+    epinglee: false, reactions: {}, commentaires: [], telechargements: 0
+  };
+
+  try {
+    if(type === "Texte"){
+      base.correction = corr;
+    } else if(type === "Photo"){
+      const input = document.getElementById("pubPhotos");
+      const fichiers = Array.from(input.files || []);
+      const urls = [];
+      for(const f of fichiers){
+        const ref = storage.ref(`publications/${Date.now()}_${f.name}`);
+        await ref.put(f);
+        urls.push(await ref.getDownloadURL());
+      }
+      base.photos = urls;
+    } else if(type === "Vidéo"){
+      const input = document.getElementById("pubVideo");
+      const f = input.files[0];
+      if(!f){ err.textContent = "Choisis une vidéo."; err.style.display = "block"; return; }
+      const ref = storage.ref(`publications/${Date.now()}_${f.name}`);
+      const task = ref.put(f);
+      const progress = document.getElementById("progresVideo");
+      progress.style.display = "block";
+      task.on("state_changed", snap => {
+        progress.value = (snap.bytesTransferred / snap.totalBytes) * 100;
+      });
+      await task;
+      base.videoUrl = await ref.getDownloadURL();
+    } else if(type === "Document"){
+      const input = document.getElementById("pubDoc");
+      const f = input.files[0];
+      if(!f){ err.textContent = "Choisis un document."; err.style.display = "block"; return; }
+      const ref = storage.ref(`publications/${Date.now()}_${f.name}`);
+      await ref.put(f);
+      base.fichierUrl = await ref.getDownloadURL();
+      base.fichierNom = f.name;
+    }
+
+    await db.collection("publications").add(base);
+    fermerModale();
+    toast(estFond ? "Publication publiée immédiatement." : "Merci. Ta publication sera publiée après décision du Fondateur.");
+    await chargerDonneesUtilisateur();
+    afficherEcran("accueil");
+  } catch(e){
+    err.textContent = traduireErreurFirebase(e.code);
+    err.style.display = "block";
+  }
+}
+
+/* ===================== EXPLORER ===================== */
+function rafraichirExplorer(){
+  const f = ETAT.filtreExplorer;
+  let res = ETAT.publications.filter(p => p.statut === "valide");
+  if(f.pays) res = res.filter(p => p.pays === f.pays);
+  if(f.classe) res = res.filter(p => p.classe === f.classe);
+  if(f.matiere) res = res.filter(p => p.matiere === f.matiere);
+  if(f.recherche){
+    const r = f.recherche.toLowerCase();
+    res = res.filter(p =>
+      (p.titre||"").toLowerCase().includes(r) ||
+      (p.matiere||"").toLowerCase().includes(r) ||
+      (p.chapitre||"").toLowerCase().includes(r) ||
+      (p.description||"").toLowerCase().includes(r)
+    );
+  }
+  document.getElementById("expResultats").innerHTML = res.length
+    ? res.map(p => cartePublicationHTML(p)).join("")
+    : `<div class="vide">Aucun résultat. Essaie une autre matière ou une autre classe.</div>`;
+  binderCartesPublications();
+}
+
+/* ===================== QUESTIONS ===================== */
+function rafraichirQuestions(){
+  document.getElementById("listeQuestions").innerHTML = ETAT.questions.length
+    ? ETAT.questions.map(q => `
+      <div class="carte">
+        <b>${q.titre}</b> ${q.resolue ? '<span class="badge statut-valide">Résolue</span>' : '<span class="badge statut-attente">Ouverte</span>'}
+        <div class="meta">${q.matiere} • ${q.auteur?.prenom || ""} ${q.auteur?.nom || ""} • ${dateRelative(q.date)}</div>
+        <p style="margin-top:6px;">${q.contenu}</p>
+      </div>`).join("")
+    : `<div class="vide">Aucune question pour le moment.</div>`;
+
+  document.getElementById("btnPoserQuestion").onclick = () => {
+    ouvrirModale("Poser une question", `
+      <label class="petit">Matière</label>
+      <select id="qMat" class="champ">${MATIERES.map(m => `<option>${m}</option>`).join("")}</select>
+      <label class="petit">Titre</label>
+      <input id="qTitre" class="champ">
+      <label class="petit">Ta question</label>
+      <textarea id="qCont" class="champ"></textarea>
+      <button class="btn pleine jaune" id="btnPublierQ">Publier</button>`);
+    document.getElementById("btnPublierQ").onclick = async () => {
+      const matiere = document.getElementById("qMat").value;
+      const titre = document.getElementById("qTitre").value.trim();
+      const contenu = document.getElementById("qCont").value.trim();
+      if(!titre || !contenu){ toast("Titre et contenu obligatoires."); return; }
+      await db.collection("questions").add({
+        matiere, titre, contenu,
+        auteur: {uid:ETAT.user.uid, prenom:ETAT.user.prenom, nom:ETAT.user.nom},
+        date: firebase.firestore.FieldValue.serverTimestamp(),
+        resolue: false
+      });
+      fermerModale();
+      toast("Question publiée.");
+      const snap = await db.collection("questions").orderBy("date","desc").limit(50).get();
+      ETAT.questions = snap.docs.map(d => ({id:d.id, ...d.data()}));
+      rafraichirQuestions();
+    };
+  };
+}
+
+/* ===================== PROFIL ===================== */
+function binderProfil(){
+  document.getElementById("btnModeSombre").onclick = () => {
+    document.body.classList.toggle("dark");
+    try { localStorage.setItem("jdsem_sombre", document.body.classList.contains("dark") ? "1" : "0"); } catch(e){}
+  };
+  document.getElementById("btnGrosTexte").onclick = () => {
+    document.body.style.fontSize = document.body.style.fontSize === "18px" ? "15px" : "18px";
+  };
+}
+
+function rafraichirProfil(){
+  const u = ETAT.user;
+  if(!u) return;
+  const changements = u.changementsPhoto || [];
+  const maintenant = Date.now();
+  const dansAn = changements.filter(ts => maintenant - ts < 365 * 86400000).length;
+  const restants = MAX_CHANGEMENTS_PHOTO - dansAn;
+  const prochainPossible = dansAn >= MAX_CHANGEMENTS_PHOTO
+    ? new Date(Math.min(...changements.filter(ts => maintenant - ts < 365*86400000)) + 365*86400000).toLocaleDateString("fr-FR")
+    : null;
+
+  document.getElementById("profilZone").innerHTML = `
+    <div class="carte" style="text-align:center;">
+      ${avatarHTML(u, 80)}
+      <h2 style="margin-top:8px;">${u.prenom} ${u.nom}</h2>
+      <div class="meta">${u.classe} • ${u.etablissement} • ${u.pays}</div>
+      <div style="margin-top:8px;">
+        <span class="badge" style="background:var(--jaune); color:var(--vert-fonce);">${gradeDe(u.points)}</span>
+        <span class="badge" style="background:var(--vert);">${u.points} pts</span>
+        <span class="badge" style="background:#6b7280;">${u.role}</span>
+      </div>
+      <button class="btn pleine jaune" id="btnModifierPhoto" style="margin-top:10px;">Modifier ma photo</button>
+      <div class="meta" style="margin-top:6px;">
+        ${restants > 0
+          ? `Changements restants cette année : <b>${restants} sur ${MAX_CHANGEMENTS_PHOTO}</b>`
+          : `Limite atteinte. Prochain changement possible le <b>${prochainPossible}</b>.`}
+      </div>
+      <input type="file" id="inputPhoto" accept="image/*" style="display:none;">
+    </div>`;
+
+  document.getElementById("btnModifierPhoto").onclick = () => document.getElementById("inputPhoto").click();
+  document.getElementById("inputPhoto").onchange = async (e) => {
+    const f = e.target.files[0];
+    if(!f) return;
+    const changements = (ETAT.user.changementsPhoto || []).slice();
+    const dansAn = changements.filter(ts => Date.now() - ts < 365*86400000).length;
+    if(dansAn >= MAX_CHANGEMENTS_PHOTO){
+      toast("Limite de 3 changements par an atteinte."); return;
+    }
+    const ref = storage.ref(`avatars/${ETAT.user.uid}/${Date.now()}_${f.name}`);
+    await ref.put(f);
+    const url = await ref.getDownloadURL();
+    changements.push(Date.now());
+    await db.collection("users").doc(ETAT.user.uid).update({photoUrl: url, changementsPhoto: changements});
+    ETAT.user.photoUrl = url;
+    ETAT.user.changementsPhoto = changements;
+    toast("Photo mise à jour.");
+    rafraichirEntete();
+    rafraichirMenu();
+    rafraichirProfil();
+  };
+}
+
+/* ===================== NOTIFICATIONS ===================== */
+function rafraichirNotifications(){
+  document.getElementById("listeNotifications").innerHTML = ETAT.notifications.length
+    ? ETAT.notifications.map(n => `
+      <div class="carte ${n.lue ? '' : 'nonLue'}" style="background:${n.lue ? 'var(--blanc)' : 'rgba(255,204,0,.12)'};">
+        ${n.texte}
+        <div class="meta">${dateRelative(n.date)}</div>
+      </div>`).join("")
+    : `<div class="vide">Aucune notification.</div>`;
+  document.getElementById("btnToutLire").onclick = async () => {
+    const batch = db.batch();
+    ETAT.notifications.forEach(n => batch.update(db.collection("notifications").doc(n.id), {lue:true}));
+    await batch.commit();
+    ETAT.notifications.forEach(n => n.lue = true);
+    rafraichirNotifications();
+    rafraichirBadgeNotifs();
+    toast("Toutes les notifications sont lues.");
+  };
+}
+
+/* ===================== GROUPES ===================== */
+function rafraichirGroupes(){
+  document.getElementById("listeGroupes").innerHTML = ETAT.groupes.length
+    ? ETAT.groupes.map(g => `
+      <div class="carte">
+        <b>${g.nom}</b> ${g.visibilite === "prive" ? '<span class="badge statut-attente">Privé</span>' : '<span class="badge statut-valide">Public</span>'}
+        <div class="meta">${g.matiere} • ${g.classe} • ${g.etablissement || "—"}</div>
+        <p style="margin-top:6px;">${g.description || ""}</p>
+        <div class="meta" style="margin-top:6px;">${(g.membres || []).length} membre(s) • Code : ${g.code || "—"}</div>
+      </div>`).join("")
+    : `<div class="vide">Aucun groupe d'études pour le moment. Crée le premier !</div>`;
+
+  document.getElementById("btnCreerGroupe").onclick = () => {
+    ouvrirModale("Créer un groupe d'études", `
+      <label class="petit">Nom du groupe</label>
+      <input id="gNom" class="champ" placeholder="Ex: Terminale C Maths Bénin">
+      <label class="petit">Matière</label>
+      <select id="gMat" class="champ">${MATIERES.map(m => `<option>${m}</option>`).join("")}</select>
+      <label class="petit">Classe</label>
+      <select id="gClasse" class="champ">${CLASSES.map(c => `<option>${c}</option>`).join("")}</select>
+      <label class="petit">Établissement</label>
+      <input id="gEtab" class="champ">
+      <label class="petit">Description</label>
+      <textarea id="gDesc" class="champ"></textarea>
+      <label class="petit">Visibilité</label>
+      <select id="gVis" class="champ">
+        <option value="public">Public (visible dans la recherche)</option>
+        <option value="prive">Privé (sur invitation ou code)</option>
+      </select>
+      <p class="meta" style="margin:10px 0;">En créant ce groupe, tu certifies qu'il respecte la Charte de sérieux scolaire.</p>
+      <button class="btn pleine jaune" id="btnValiderGroupe">Créer le groupe</button>`);
+    document.getElementById("btnValiderGroupe").onclick = async () => {
+      const nom = document.getElementById("gNom").value.trim();
+      const matiere = document.getElementById("gMat").value;
+      const classe = document.getElementById("gClasse").value;
+      const etablissement = document.getElementById("gEtab").value.trim();
+      const description = document.getElementById("gDesc").value.trim();
+      const visibilite = document.getElementById("gVis").value;
+      if(!nom){ toast("Nom obligatoire."); return; }
+      const code = Math.random().toString(36).substring(2, 8).toUpperCase();
+      await db.collection("groupes").add({
+        nom, matiere, classe, etablissement, description, visibilite, code,
+        createurId: ETAT.user.uid,
+        membres: [ETAT.user.uid],
+        date: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      fermerModale();
+      toast("Groupe créé. Code d'invitation : " + code);
+      const snap = await db.collection("groupes").limit(50).get();
+      ETAT.groupes = snap.docs.map(d => ({id:d.id, ...d.data()}));
+      rafraichirGroupes();
+    };
+  };
+
+  document.getElementById("btnRejoindreCode").onclick = async () => {
+    const code = document.getElementById("codeInvitation").value.trim().toUpperCase();
+    if(!code){ toast("Entre un code."); return; }
+    const snap = await db.collection("groupes").where("code","==",code).limit(1).get();
+    if(snap.empty){ toast("Code invalide."); return; }
+    const g = snap.docs[0];
+    const data = g.data();
+    if(!(data.membres || []).includes(ETAT.user.uid)){
+      await g.ref.update({membres: firebase.firestore.FieldValue.arrayUnion(ETAT.user.uid)});
+      toast("Tu as rejoint le groupe " + data.nom);
+    } else {
+      toast("Tu es déjà membre de ce groupe.");
+    }
+  };
+}
+
+/* ===================== CLASSEMENT ===================== */
+async function rafraichirClassement(){
+  const snap = await db.collection("users").where("role","==","contributeur").orderBy("points","desc").limit(20).get();
+  const users = snap.docs.map(d => d.data());
+  document.getElementById("listeClassement").innerHTML = users.length
+    ? users.map((u,i) => `
+      <div class="carte" style="display:flex; align-items:center; gap:10px;">
+        ${avatarHTML(u, 40)}
+        <div style="flex:1;">
+          <b>#${i+1} ${u.prenom} ${u.nom}</b>
+          <div class="meta">${u.pays} • ${gradeDe(u.points)}</div>
+        </div>
+        <span class="badge" style="background:var(--vert);">${u.points} pts</span>
+      </div>`).join("")
+    : `<div class="vide">Aucun contributeur classé pour le moment.</div>`;
+}
+
+/* ===================== FAVORIS / MES PUBLICATIONS / TÉLÉCHARGEMENTS ===================== */
+function rafraichirFavoris(){
+  const favIds = ETAT.favoris.map(f => f.pubId);
+  const pubs = ETAT.publications.filter(p => favIds.includes(p.id));
+  document.getElementById("listeFavoris").innerHTML = pubs.length
+    ? pubs.map(p => cartePublicationHTML(p)).join("")
+    : `<div class="vide">Aucun favori pour le moment.</div>`;
+  binderCartesPublications();
+}
+
+function rafraichirMesPublications(){
+  const pubs = ETAT.publications.filter(p => p.auteurId === ETAT.user.uid);
+  document.getElementById("listeMesPublications").innerHTML = pubs.length
+    ? pubs.map(p => cartePublicationHTML(p)).join("")
+    : `<div class="vide">Tu n'as encore rien publié.</div>`;
+  binderCartesPublications();
+}
+
+function rafraichirMesTelechargements(){
+  document.getElementById("listeMesTelechargements").innerHTML = `<div class="vide">Tes téléchargements apparaissent sur chaque publication.</div>`;
+}
+
+/* ===================== À PROPOS / INVITER ===================== */
+function rafraichirApropos(){
+  document.getElementById("aproposContenu").innerHTML = `
+    <h3 style="margin-bottom:8px;">Mission</h3>
+    <p>JD SEM ÉDUCATION est la mémoire des élèves d'Afrique francophone : un élève bloqué trouve en 1 minute une épreuve, un corrigé, un résumé, un exercice ou un cours de sa classe, sa matière et son chapitre, expliqué simplement, même avec peu de connexion, et il peut le télécharger correctement sur son téléphone.</p>
+    <h3 style="margin:12px 0 8px;">Charte de sérieux scolaire</h3>
+    <p id="sloganCharte">Les blagues, memes, moqueries, insultes, contenus hors sujet et divertissements sont interdits partout : publications, vidéos, photos, questions, réponses, commentaires, groupes, photos de profil et noms de groupes. Ton général : respectueux, encourageant, académique.</p>
+    <h3 style="margin:12px 0 8px;">Contact du Fondateur</h3>
+    <p>Écris au Fondateur depuis l'application. Il répond en priorité aux élèves bloqués.</p>`;
+  // Appui long 3 s sur le slogan = portail secret
+  const slogan = document.getElementById("sloganCharte");
+  let timer;
+  slogan.addEventListener("touchstart", () => { timer = setTimeout(ouvrirPortailSecret, 3000); });
+  slogan.addEventListener("touchend", () => clearTimeout(timer));
+  slogan.addEventListener("mousedown", () => { timer = setTimeout(ouvrirPortailSecret, 3000); });
+  slogan.addEventListener("mouseup", () => clearTimeout(timer));
+}
+
+function rafraichirInviter(){
+  document.getElementById("inviterEtab").textContent = ETAT.user.etablissement;
+  const msg = `Salut ! Rejoins JD SEM ÉDUCATION, la mémoire des élèves d'Afrique francophone. On y trouve des épreuves, corrigés, résumés et cours pour ${ETAT.user.classe} à ${ETAT.user.etablissement}. Inscris-toi et partage tes exercices !`;
+  document.getElementById("messageInvitation").value = msg;
+  document.getElementById("btnPartagerInvitation").onclick = () => {
+    window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+  };
+}
+
+/* ===================== PORTAIL SECRET ===================== */
+function ouvrirPortailSecret(){
+  if(!estFondateur()){
+    toast("Accès réservé au Fondateur.");
+    return;
+  }
+  afficherEcran("admin");
+  rafraichirAdmin();
+}
+
+function binderAdmin(){
+  document.getElementById("adminRetour").onclick = () => afficherEcran("profil");
+  document.querySelectorAll("#adminOnglets button").forEach(b => {
+    b.onclick = () => {
+      document.querySelectorAll("#adminOnglets button").forEach(x => x.classList.remove("actif"));
+      b.classList.add("actif");
+      rafraichirAdmin(b.dataset.admin);
+    };
+  });
+}
+
+async function rafraichirAdmin(onglet){
+  onglet = onglet || "attente";
+  const cont = document.getElementById("adminCorps");
+  if(onglet === "attente"){
+    const snap = await db.collection("publications").where("statut","==","en_attente").get();
+    const pubs = snap.docs.map(d => ({id:d.id, ...d.data()}));
+    cont.innerHTML = pubs.length ? pubs.map(p => `
+      <div class="fileAttenteItem">
+        <b>${p.titre}</b> <span class="badge">${p.type}</span>
+        <div class="meta">${p.auteur?.prenom} ${p.auteur?.nom} • ${p.classe} • ${p.matiere}</div>
+        <div class="pubContenu" style="margin-top:8px;">${p.description || ""}</div>
+        <div class="actions">
+          <button class="btn" data-valider="${p.id}">✅ VALIDER</button>
+          <button class="btn rouge" data-rejeter="${p.id}">❌ REJETER</button>
+        </div>
+      </div>`).join("") : `<div class="vide">Aucune publication en attente.</div>`;
+    cont.querySelectorAll("[data-valider]").forEach(b => {
+      b.onclick = async () => {
+        await db.collection("publications").doc(b.dataset.valider).update({statut:"valide"});
+        toast("Publication validée et publiée.");
+        rafraichirAdmin("attente");
+      };
+    });
+    cont.querySelectorAll("[data-rejeter]").forEach(b => {
+      b.onclick = () => {
+        ouvrirModale("Motif de rejet", `
+          <textarea id="motifRejet" class="champ" placeholder="Motif obligatoire..."></textarea>
+          <button class="btn rouge pleine" id="btnConfRejet">Confirmer le rejet</button>`);
+        document.getElementById("btnConfRejet").onclick = async () => {
+          const motif = document.getElementById("motifRejet").value.trim();
+          if(!motif){ toast("Motif obligatoire."); return; }
+          await db.collection("publications").doc(b.dataset.rejeter).update({statut:"rejete", motifRejet:motif});
+          fermerModale();
+          toast("Publication rejetée.");
+          rafraichirAdmin("attente");
+        };
+      };
+    });
+  } else if(onglet === "cours"){
+    cont.innerHTML = `
+      <label class="petit">Titre du Cours</label>
+      <input id="cTitre" class="champ">
+      <label class="petit">Matière</label>
+      <select id="cMat" class="champ">${MATIERES.map(m => `<option>${m}</option>`).join("")}</select>
+      <label class="petit">Classe</label>
+      <select id="cClasse" class="champ">${CLASSES.map(c => `<option>${c}</option>`).join("")}</select>
+      <label class="petit">Contenu</label>
+      <textarea id="cCont" class="champ"></textarea>
+      <label style="display:flex; gap:6px; align-items:center; margin:8px 0;">
+        <input type="checkbox" id="cEpingle"> Épingler en haut de l'actualité
+      </label>
+      <button class="btn pleine jaune" id="btnPublierCours">Publier le Cours immédiatement</button>`;
+    document.getElementById("btnPublierCours").onclick = async () => {
+      const titre = document.getElementById("cTitre").value.trim();
+      const matiere = document.getElementById("cMat").value;
+      const classe = document.getElementById("cClasse").value;
+      const contenu = document.getElementById("cCont").value.trim();
+      const epinglee = document.getElementById("cEpingle").checked;
+      if(!titre || !contenu){ toast("Titre et contenu obligatoires."); return; }
+      await db.collection("publications").add({
+        titre, matiere, classe, type:"Cours", description: contenu, correction: "",
+        auteurId: ETAT.user.uid,
+        auteur: {uid:ETAT.user.uid, prenom:ETAT.user.prenom, nom:ETAT.user.nom, classe:ETAT.user.classe, etablissement:ETAT.user.etablissement, points:ETAT.user.points, role:"fondateur"},
+        statut:"valide", epinglee, reactions:{}, commentaires:[],
+        date: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      toast("Cours publié immédiatement.");
+      rafraichirAdmin("cours");
+    };
+  } else if(onglet === "signalements"){
+    const snap = await db.collection("signalements").get();
+    cont.innerHTML = snap.empty ? `<div class="vide">Aucun signalement.</div>`
+      : snap.docs.map(d => { const s = d.data(); return `
+        <div class="fileAttenteItem">
+          <b>${s.motif}</b>
+          <div class="meta">${s.cibleType} • ${dateRelative(s.date)}</div>
+          <p>${s.details || ""}</p>
+        </div>`; }).join("");
+  } else if(onglet === "groupes"){
+    const snap = await db.collection("groupes").get();
+    cont.innerHTML = snap.empty ? `<div class="vide">Aucun groupe.</div>`
+      : snap.docs.map(d => { const g = d.data(); return `
+        <div class="fileAttenteItem">
+          <b>${g.nom}</b> <span class="badge">${g.visibilite}</span>
+          <div class="meta">${g.matiere} • ${g.classe} • ${(g.membres||[]).length} membre(s)</div>
+          <div class="actions">
+            <button class="btn rouge" data-fermer="${d.id}">Fermer le groupe</button>
+          </div>
+        </div>`; }).join("");
+    cont.querySelectorAll("[data-fermer]").forEach(b => {
+      b.onclick = async () => {
+        await db.collection("groupes").doc(b.dataset.fermer).delete();
+        toast("Groupe fermé.");
+        rafraichirAdmin("groupes");
+      };
+    });
+  } else if(onglet === "users"){
+    const snap = await db.collection("users").get();
+    cont.innerHTML = snap.docs.map(d => { const u = d.data(); return `
+      <div class="fileAttenteItem">
+        <b>${u.prenom} ${u.nom}</b> <span class="badge">${u.role}</span> <span class="badge statut-${u.statut}">${u.statut}</span>
+        <div class="meta">${u.email} • ${u.telephone} • ${u.pays}</div>
+        ${u.role === "fondateur" ? "" : `
+        <div class="actions">
+          <button class="btn gris" data-suspendre="${u.uid}">Suspendre</button>
+          <button class="btn rouge" data-bannir="${u.uid}">Bannir</button>
+        </div>`}
+      </div>`; }).join("");
+    cont.querySelectorAll("[data-suspendre]").forEach(b => {
+      b.onclick = async () => {
+        await db.collection("users").doc(b.dataset.suspendre).update({statut:"suspendu"});
+        toast("Utilisateur suspendu.");
+        rafraichirAdmin("users");
+      };
+    });
+    cont.querySelectorAll("[data-bannir]").forEach(b => {
+      b.onclick = async () => {
+        await db.collection("users").doc(b.dataset.bannir).update({statut:"banni"});
+        toast("Utilisateur banni.");
+        rafraichirAdmin("users");
+      };
+    });
+  } else if(onglet === "annonce"){
+    cont.innerHTML = `
+      <label class="petit">Annonce du Fondateur</label>
+      <textarea id="annonceTexte" class="champ">${ETAT.annonces[0]?.texte || ""}</textarea>
+      <button class="btn pleine jaune" id="btnPublierAnnonce">Publier l'annonce</button>`;
+    document.getElementById("btnPublierAnnonce").onclick = async () => {
+      const texte = document.getElementById("annonceTexte").value.trim();
+      if(!texte){ toast("Texte vide."); return; }
+      await db.collection("annonces").doc("actuelle").set({texte, date: firebase.firestore.FieldValue.serverTimestamp()});
+      ETAT.annonces = [{texte}];
+      toast("Annonce publiée.");
+    };
+  } else if(onglet === "journal"){
+    const snap = await db.collection("journal").orderBy("date","desc").limit(50).get();
+    cont.innerHTML = snap.empty ? `<div class="vide">Aucune décision enregistrée.</div>`
+      : snap.docs.map(d => { const j = d.data(); return `
+        <div class="fileAttenteItem">
+          <b>${j.action}</b> — ${j.cible}
+          <div class="meta">${dateRelative(j.date)}${j.motif ? " • Motif : " + j.motif : ""}</div>
+        </div>`; }).join("");
+  }
+}
+
+/* ===================== DÉMARRAGE ===================== */
+document.addEventListener("DOMContentLoaded", demarrer);
+</script>
+</body>
+</html>
