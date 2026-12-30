@@ -760,11 +760,32 @@ function demarrer(){
     document.getElementById("btnEntreeConnecter").disabled = true;
   }
 
-  binderEcranEntree();
-  binderMenu();
-  binderActualite();
-  binderProfil();
-  binderAdmin();
+  // Initialisation isolée : une erreur dans un module secondaire ne bloque
+  // plus les boutons d'inscription et de connexion.
+  const initialisateurs = [
+    ["écran d'entrée", binderEcranEntree],
+    ["menu", binderMenu],
+    ["actualité", binderActualite],
+    ["profil", binderProfil],
+    ["portail fondateur", binderAdmin]
+  ];
+  initialisateurs.forEach(([nom, fn]) => {
+    try { fn(); }
+    catch (e) { console.error("Initialisation " + nom + " :", e); }
+  });
+
+  // Secours pour les deux actions indispensables, même si un autre module
+  // rencontre une erreur pendant son initialisation.
+  const btnInscription = document.getElementById("btnEntreeInscrire");
+  const btnConnexion = document.getElementById("btnEntreeConnecter");
+  if (btnInscription) btnInscription.addEventListener("click", () => {
+    try { ouvrirModaleInscription(); }
+    catch (e) { console.error(e); toast("Impossible d'ouvrir l'inscription. Recharge la page."); }
+  });
+  if (btnConnexion) btnConnexion.addEventListener("click", () => {
+    try { ouvrirModaleConnexion(); }
+    catch (e) { console.error(e); toast("Impossible d'ouvrir la connexion. Recharge la page."); }
+  });
 
   // Observer la session Firebase
   if(FIREBASE_CONFIGURE && auth){
@@ -927,6 +948,12 @@ async function gererInscription(){
     fermerModale();
     toast(`Bienvenue ${prenom} ! Ton compte est créé.`);
   } catch(e){
+    if(!auth || !db){
+      err.textContent = "Firebase n'est pas chargé. Vérifie la connexion internet et que les scripts Firebase sont accessibles.";
+      err.style.display = "block";
+      console.error("Firebase indisponible", e);
+      return;
+    }
     if(e.code === "auth/email-already-in-use"){
       err.innerHTML = "Cet email est déjà utilisé. <button id='btnAllerConnexion' style='color:var(--vert); font-weight:700; text-decoration:underline;'>Aller à la connexion</button>";
       err.style.display = "block";
@@ -974,8 +1001,9 @@ async function gererConnexion(){
     fermerModale();
     toast("Connexion réussie. Bon retour !");
   } catch(e){
-    err.textContent = traduireErreurFirebase(e.code);
+    err.textContent = (!auth ? "Firebase n'est pas chargé. Vérifie la connexion internet et les scripts Firebase." : traduireErreurFirebase(e.code));
     err.style.display = "block";
+    console.error("Échec de connexion", e);
   }
 }
 
