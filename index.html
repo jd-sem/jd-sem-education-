@@ -2066,7 +2066,28 @@ async function rafraichirAdmin(onglet){
 }
 
 /* ===================== DÉMARRAGE ===================== */
-document.addEventListener("DOMContentLoaded", demarrer);
+// Démarrage robuste : fonctionne aussi si le script est chargé après DOMContentLoaded.
+let __JDSEM_DEMARRAGE_EFFECTUE = false;
+function __JDSEM_demarrerUneSeuleFois(){
+  if(__JDSEM_DEMARRAGE_EFFECTUE) return;
+  __JDSEM_DEMARRAGE_EFFECTUE = true;
+  try {
+    demarrer();
+  } catch (e) {
+    __JDSEM_DEMARRAGE_EFFECTUE = false;
+    console.error("Erreur critique au démarrage de JD SEM ÉDUCATION :", e);
+    const b = document.getElementById("bandeauFirebase");
+    if(b){
+      b.style.display = "block";
+      b.textContent = "Une erreur empêche le démarrage. Rechargez la page et vérifiez la console du navigateur.";
+    }
+  }
+}
+if(document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded", __JDSEM_demarrerUneSeuleFois, {once:true});
+} else {
+  __JDSEM_demarrerUneSeuleFois();
+}
 </script>
 </body>
 </html>
